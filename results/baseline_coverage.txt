@@ -1,0 +1,276 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.0.3, pluggy-1.7.0
+rootdir: /home/yihsunphys/transmute/backend
+configfile: pytest.ini
+plugins: cov-7.1.0, anyio-4.16.0
+collected 499 items
+
+backend/tests/api/test_chunked_upload.py .......                         [  1%]
+backend/tests/api/test_clear_history.py ...                              [  2%]
+backend/tests/api/test_files_list.py ...............                     [  5%]
+backend/tests/api/test_guest_session.py ......                           [  6%]
+backend/tests/api/test_oidc.py ....                                      [  7%]
+backend/tests/api/test_oidc_identity_linking.py ..........               [  9%]
+backend/tests/api/test_user_auth_hardening.py .......                    [ 10%]
+backend/tests/api/test_webvideo_alias.py .....                           [ 11%]
+backend/tests/background/test_cleanup.py ...................             [ 15%]
+backend/tests/background/test_compression_queue.py ..............        [ 18%]
+backend/tests/background/test_conversion_queue.py ..............         [ 20%]
+backend/tests/compressors/test_ffmpeg_compress.py .......s               [ 22%]
+backend/tests/converters/test_calibre_convert.py ...                     [ 23%]
+backend/tests/converters/test_converter_resource_policy.py ............. [ 25%]
+.                                                                        [ 25%]
+backend/tests/converters/test_ezdxf_convert.py ........                  [ 27%]
+backend/tests/converters/test_ffmpeg_convert.py ..................       [ 31%]
+backend/tests/converters/test_mesh_render_convert.py ........            [ 32%]
+backend/tests/converters/test_pdf2docx_convert.py ..                     [ 33%]
+backend/tests/converters/test_pillow_convert.py ..                       [ 33%]
+backend/tests/converters/test_pymupdf_convert.py ...                     [ 34%]
+backend/tests/converters/test_pypandoc_css.py .....                      [ 35%]
+backend/tests/converters/test_trimesh_convert.py .......                 [ 36%]
+backend/tests/core/test_auth.py ........                                 [ 38%]
+backend/tests/core/test_compression_db.py .                              [ 38%]
+backend/tests/core/test_compression_job_db.py ....................       [ 42%]
+backend/tests/core/test_conversion_db.py .                               [ 42%]
+backend/tests/core/test_conversion_job_db.py ....................        [ 46%]
+backend/tests/core/test_helper_functions.py ............................ [ 52%]
+..............................................                           [ 61%]
+backend/tests/core/test_logging.py ....                                  [ 62%]
+backend/tests/core/test_media_types.py .......................           [ 66%]
+backend/tests/core/test_pdf_layout.py ..                                 [ 67%]
+backend/tests/core/test_settings.py ....................                 [ 71%]
+backend/tests/db/test_custom_themes.py ....................              [ 75%]
+backend/tests/db/test_file_db_listing.py ........................        [ 79%]
+backend/tests/db/test_job_dbs.py ....                                    [ 80%]
+backend/tests/db/test_settings_db.py ...                                 [ 81%]
+backend/tests/downloaders/test_http_downloader.py .......                [ 82%]
+backend/tests/downloaders/test_ytdlp_downloader.py ............          [ 85%]
+backend/tests/registry/test_compressor_registry.py ..................... [ 89%]
+...                                                                      [ 89%]
+backend/tests/registry/test_downloader_registry.py ....                  [ 90%]
+backend/tests/registry/test_registry.py ...............................  [ 96%]
+backend/tests/services/test_compression_service.py .......               [ 98%]
+backend/tests/services/test_conversion_service_multifile.py ....         [ 99%]
+backend/tests/test_main.py ....                                          [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/weasyprint/text/ffi.py:528
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/weasyprint/text/ffi.py:528: DeprecationWarning: HarfBuzz-Subset will be required by future versions of WeasyPrint. Please install this library with your package manager.
+    warnings.warn(
+
+.venv/lib/python3.13/site-packages/authlib/integrations/httpx_client/assertion_client.py:5
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/authlib/integrations/httpx_client/assertion_client.py:5: AuthlibDeprecationWarning: The httpx module is deprecated; please use httpx2 instead.
+    from ._compat import httpx2
+
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/api/test_files_list.py::test_no_files_is_an_empty_list_with_zero_pages
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/pydantic/_internal/_contextlib.py:26: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c57ce50>
+    def __enter__(self) -> _T:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_first_middle_and_last_page
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/fastapi/routing.py:351: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c57f880>
+    def get_request_handler(
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_exact_multiple_of_page_size
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/inspect.py:794: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c57d6c0>
+    memo = {id(f): f}
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_exact_multiple_of_page_size
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/inspect.py:794: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30d7b0>
+    memo = {id(f): f}
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_page_past_the_end_is_empty_not_an_error
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:2357: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30db70>
+    def inner_handler(obj: Any) -> CoreSchema:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_page_past_the_end_is_empty_not_an_error
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/fastapi/dependencies/models.py:25: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30ca90>
+    def _impartial(func: Callable[..., Any]) -> Callable[..., Any]:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_only_the_current_users_files_are_listed_and_counted
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:3041: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30c400>
+    @contextmanager
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_sort_by_filename_ignores_case
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/functools.py:444: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30e020>
+    while isinstance(getattr(func, "__partialmethod__", None), partialmethod):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_each_file_still_carries_compatible_formats
+  /home/yihsunphys/transmute/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py:2871: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30d6c0>
+    self._recursively_seen = set()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/api/test_files_list.py::test_invalid_parameters_are_rejected[params0]
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copyreg.py:98: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e53c30c7c0>
+    def __newobj__(cls, *args):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444af20>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444a6b0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444ac50>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444aa70>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444a5c0>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444a980>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/core/test_logging.py::test_build_logging_config_does_not_disable_existing
+  /home/yihsunphys/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/copy.py:119: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x79e52444a890>
+    def deepcopy(x, memo=None, _nil=[]):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                                               Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------
+backend/__init__.py                                    0      0   100%
+backend/api/__init__.py                               21      0   100%
+backend/api/deps.py                                  128     63    51%   21, 26, 31, 36, 41, 46, 51, 56, 61, 66, 71, 76, 81, 86, 91, 96, 103-114, 124-146, 156, 170-174, 179-184, 189-194, 199, 204, 208, 212, 217, 222, 227, 232, 237, 242, 247, 252
+backend/api/pagination.py                              6      0   100%
+backend/api/routes/api_keys.py                        28     14    50%   32-33, 53-71, 92-94
+backend/api/routes/compression_jobs.py                70     50    29%   30-48, 71-72, 92-120, 137-140, 163-176, 200-219, 244-253
+backend/api/routes/compressions.py                    60     36    40%   41-62, 93-125, 147-148, 177-184
+backend/api/routes/compressors.py                     11      4    64%   21-30
+backend/api/routes/conversions.py                     70     35    50%   51-72, 103-137, 187-194
+backend/api/routes/converters.py                      20     13    35%   20-44
+backend/api/routes/default_compression_levels.py      21      8    62%   10-11, 30, 48, 64-67
+backend/api/routes/default_formats.py                 17      5    71%   25, 44, 61-63
+backend/api/routes/default_qualities.py               16      5    69%   23, 41, 57-59
+backend/api/routes/docs.py                             9      2    78%   14-15
+backend/api/routes/files.py                          304    167    45%   63-74, 79-119, 196-204, 213-248, 274-285, 313-331, 358-412, 433-436, 459-465, 482, 518, 520, 565-594, 634, 640-641, 708-712
+backend/api/routes/guest.py                           47      1    98%   66
+backend/api/routes/health.py                          37     22    41%   26, 44, 63-88
+backend/api/routes/jobs.py                            71     51    28%   30-49, 72-73, 93-123, 140-143, 166-179, 203-222, 247-256
+backend/api/routes/oidc.py                           181     55    70%   30-32, 37, 49-53, 58-62, 73-96, 125-126, 138, 147, 166, 176, 181, 188-192, 204, 234, 263-268, 280, 313, 335, 339-340
+backend/api/routes/settings.py                        45     26    42%   38-42, 67-76, 102, 124-131, 151-160, 179-181
+backend/api/routes/stats.py                           38     30    21%   36-82
+backend/api/routes/users.py                          128     77    40%   45-46, 65-72, 95, 124, 130-151, 177-182, 208-213, 236, 259-262, 296, 299, 308-311, 314, 347-372, 401-418
+backend/api/schemas.py                               286      0   100%
+backend/background/__init__.py                         4      0   100%
+backend/background/cleanup.py                         98      4    96%   116, 121, 126-127
+backend/background/compression_queue.py              120     15    88%   149, 153-155, 163-165, 181-182, 203-205, 211-213
+backend/background/conversion_queue.py               121     15    88%   151, 155-157, 165-167, 183-184, 205-207, 213-215
+backend/compressors/__init__.py                        5      0   100%
+backend/compressors/compressor_interface.py           34      2    94%   53, 107
+backend/compressors/ffmpeg_compress.py               202    116    43%   202, 210, 214-217, 227-251, 256-273, 278-292, 296-316, 320-324, 333-349, 387-403, 432-509
+backend/compressors/pillow_compress.py                87     56    36%   86-87, 93, 111-157, 162-171, 175-194
+backend/compressors/pymupdf_compress.py               81     61    25%   62, 80-140, 153-197
+backend/converters/__init__.py                        25      0   100%
+backend/converters/_libreoffice.py                    21      8    62%   28, 45-71
+backend/converters/_mesh_render_worker.py             67     67     0%   15-116
+backend/converters/archive_convert.py                251    198    21%   60, 72, 83-91, 104-107, 112-120, 125-134, 138-142, 146-158, 162-176, 183-204, 216-220, 236-242, 246-255, 271-277, 289-294, 298-303, 312, 316-325, 329-340, 344-351, 355-364, 368-375, 393-448
+backend/converters/calibre_convert.py                 89     21    76%   87, 90, 104-111, 121, 153, 157, 164, 196, 205-210, 215-216
+backend/converters/cbz_convert.py                    177    134    24%   53, 56-69, 75, 81, 85-107, 110-117, 122-127, 132-137, 142-148, 151-173, 177-189, 193-205, 209-218, 222-241, 244-273
+backend/converters/converter_interface.py             41      4    90%   10, 12, 55, 114
+backend/converters/drawio_convert.py                  69     45    35%   41, 55, 66-81, 93-96, 114-190
+backend/converters/email_convert.py                  361    273    24%   21-22, 82-84, 87-97, 101-106, 110-111, 115, 119-125, 129-134, 138-147, 151-156, 160-169, 172-177, 181-182, 185-210, 214-220, 224-234, 238-242, 246-249, 252-290, 293-337, 354-420, 424, 427-452, 455-485, 488-508, 540-541, 544-553, 558-606
+backend/converters/ezdxf_convert.py                  104     20    81%   25-29, 33, 82-83, 125, 130, 141, 145-148, 175-178, 181
+backend/converters/ffmpeg_convert.py                 222     88    60%   125, 138, 147, 205-222, 227-242, 250-271, 279, 296, 329-339, 359, 366, 378, 394-399, 404-409, 414-420, 444, 468, 490-499
+backend/converters/fonttools_convert.py              152    129    15%   56, 65-73, 86-89, 94, 99, 114-121, 132-167, 179-270, 288-331
+backend/converters/inkscape_convert.py                65     41    37%   47, 52, 60, 65-75, 79-83, 102-161
+backend/converters/iwork_convert.py                   40     21    48%   36, 43, 47, 60-90
+backend/converters/libreoffice_convert.py            191    158    17%   83, 102-112, 125-128, 155-182, 190-210, 214-239, 244-264, 269-299, 324-400, 408-425, 438
+backend/converters/mesh_render_convert.py             66      8    88%   63-64, 99, 104, 113, 138-139, 142
+backend/converters/ocrmypdf_convert.py                52     36    31%   33, 36-38, 45-48, 61-129
+backend/converters/pandas_convert.py                 330    295    11%   25-39, 43-46, 50-59, 63-75, 79-105, 109-120, 124-135, 139-144, 148-176, 180-191, 249, 258-265, 268-275, 288-494
+backend/converters/pdf2docx_convert.py                69     16    77%   31-32, 51, 53, 59-62, 79, 84, 90, 98-101, 107
+backend/converters/pillow_convert.py                 123     55    55%   16-19, 22-23, 137, 160, 163, 188, 195, 203, 209-216, 218-223, 231, 238, 244-248, 252-257, 263-270, 274, 278, 283-288, 292-297, 312-314
+backend/converters/pkcs7_convert.py                  102     81    21%   40-44, 49-50, 53-74, 79-121, 126-145, 150-163
+backend/converters/pymupdf_convert.py                223    122    45%   150, 152, 172, 187-192, 204, 216-218, 246, 251, 259-298, 306, 327-328, 331, 341, 344, 349-350, 353, 362, 370, 372, 388-440, 445-461, 468-491
+backend/converters/pypandoc_convert.py               232    155    33%   128-136, 149-153, 165, 177, 197, 214, 245, 256-282, 285-291, 304, 316-332, 335-348, 351-393, 396-430, 448-500
+backend/converters/pysubs2_convert.py                 58     41    29%   40, 49-57, 70-73, 76-81, 99-141
+backend/converters/rename_converter.py                28     12    57%   34, 37, 41-42, 45-54
+backend/converters/safe_resources.py                   8      0   100%
+backend/converters/tgs_convert.py                     95     67    29%   21-30, 49, 54-57, 60-67, 78-81, 86-87, 91-100, 105-143, 146-171
+backend/converters/trimesh_convert.py                 68     14    79%   42-43, 82, 87, 98, 102-105, 109-112, 115
+backend/core/__init__.py                               6      0   100%
+backend/core/auth.py                                  20      0   100%
+backend/core/domain_auth.py                          104     56    46%   68, 75, 78, 83-124, 130-148, 167, 176-185, 190
+backend/core/helper_functions.py                     194     45    77%   151-152, 156, 170-171, 178, 186, 192-200, 202, 204, 222-242, 273-274, 346, 380-383, 464, 468, 493
+backend/core/logging.py                               11      0   100%
+backend/core/media_types.py                            2      0   100%
+backend/core/pdf_layout.py                            14      0   100%
+backend/core/settings.py                             113      8    93%   127, 144, 149-150, 155, 158, 163, 167
+backend/db/__init__.py                                15      0   100%
+backend/db/api_key_db.py                              71     46    35%   32, 36-38, 43-45, 49-71, 82, 99-111, 120-126, 130-135, 139-145, 149-158, 162-167, 171-176, 180-182
+backend/db/compression_db.py                          20      7    65%   35-36, 40-44
+backend/db/compression_job_db.py                     155     13    92%   165, 206-207, 251-252, 273-275, 376-387
+backend/db/compression_relations_db.py                66     44    33%   35, 40-42, 47-49, 53-78, 96-109, 129-135, 147-153, 162-163, 172-173, 177-184, 188-190
+backend/db/conversion_db.py                           20      7    65%   35-36, 40-44
+backend/db/conversion_job_db.py                      155     13    92%   166, 207-208, 252-253, 274-276, 377-388
+backend/db/conversion_relations_db.py                 66     44    33%   33, 38-40, 45-47, 51-76, 93-106, 126-132, 144-150, 159-160, 169-170, 174-181, 185-187
+backend/db/default_compression_levels_db.py           52     32    38%   33, 37-39, 44-46, 50-67, 71-77, 81-88, 92-99, 103-108, 112-117, 121-123
+backend/db/default_formats_db.py                      65     44    32%   33, 37-39, 44-46, 50-72, 76-102, 106-112, 116-123, 127-134, 138-143, 147-152, 156-158
+backend/db/default_qualities_db.py                    52     32    38%   33, 37-39, 44-46, 50-67, 71-77, 81-88, 92-99, 103-108, 112-117, 121-123
+backend/db/file_db.py                                114      5    96%   95, 124, 146, 156-157
+backend/db/settings_db.py                            241     29    88%   86, 96, 100, 102, 104, 284, 295, 312, 314, 316, 318, 340-360, 367-372, 391, 481, 536, 553
+backend/db/user_db.py                                132     93    30%   43, 47-49, 54-56, 61, 68, 82-102, 133-183, 187-196, 200-209, 213-222, 226-237, 241-244, 248, 252-258, 265-287, 291-296, 300-303, 307, 311-316, 320-322
+backend/db/user_identity_db.py                        53     32    40%   34, 38-40, 45-47, 51-74, 84, 94-104, 115-121, 130-137, 145-150
+backend/downloaders/__init__.py                        4      0   100%
+backend/downloaders/downloader_interface.py           18      2    89%   24, 38
+backend/downloaders/http_downloader.py               135     35    74%   33, 45, 49, 66-88, 95-99, 150, 157, 168, 172-175, 178-179, 204-207
+backend/downloaders/ytdlp_downloader.py              121     18    85%   26, 29, 44, 61, 86-88, 154-156, 160-161, 231, 233-236, 250
+backend/export_openapi.py                             15     15     0%   9-34
+backend/export_supported_conversions.py               38     38     0%   2-66
+backend/main.py                                       73     32    56%   79-90, 110-135, 145-165, 183-187
+backend/registry/__init__.py                           4      0   100%
+backend/registry/compressor_registry.py               54      0   100%
+backend/registry/downloader_registry.py               25      1    96%   39
+backend/registry/registry.py                         121      4    97%   142, 204, 239, 269
+backend/services/__init__.py                           3      0   100%
+backend/services/compression_service.py               56      1    98%   49
+backend/services/conversion_service.py                95     27    72%   56-58, 65-70, 124-126, 138, 143-144, 179, 182-188, 197-198, 212, 217, 230
+--------------------------------------------------------------------------------
+TOTAL                                               8198   3765    54%
+================= 498 passed, 1 skipped, 20 warnings in 36.63s =================
