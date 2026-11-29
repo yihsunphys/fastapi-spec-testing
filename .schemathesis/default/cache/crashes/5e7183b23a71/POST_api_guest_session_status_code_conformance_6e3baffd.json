@@ -1,0 +1,89 @@
+{
+  "operation": "POST /api/guest/session",
+  "method": "POST",
+  "path_template": "/api/guest/session",
+  "fingerprint": "6e3baffd",
+  "case_id": "uOVHUS",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3313/api/guest/session",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/guest/session",
+      "url_template": "http://localhost:3313/api/guest/session",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "uOVHUS",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 403,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:24 GMT",
+          "server": "uvicorn",
+          "content-length": "40",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Guest access is not enabled\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 403\nDocumented: 200"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.012028499972075224,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/guest/session",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/guest/session"
+    }
+  ],
+  "aliases": [
+    "qKt2Rk"
+  ]
+}

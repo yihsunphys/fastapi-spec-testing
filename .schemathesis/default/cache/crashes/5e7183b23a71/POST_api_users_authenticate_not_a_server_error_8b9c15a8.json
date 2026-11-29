@@ -1,0 +1,93 @@
+{
+  "operation": "POST /api/users/authenticate",
+  "method": "POST",
+  "path_template": "/api/users/authenticate",
+  "fingerprint": "8b9c15a8",
+  "case_id": "POmjME",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"username\": \"alice\", \"password\": \"[Filtered]\"}' http://localhost:3313/api/users/authenticate",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users/authenticate",
+      "url_template": "http://localhost:3313/api/users/authenticate",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "POmjME",
+        "Content-Type": "application/json",
+        "Content-Length": "65574"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:58 GMT",
+          "server": "uvicorn",
+          "content-length": "21",
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Internal Server Error"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.2500054910779e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Object with valid 'password' value: String longer than common implicit limits",
+            "location": null,
+            "parameter": "application/json",
+            "parameter_location": "BODY",
+            "scenario": "oversized_string"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/users/authenticate",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "password": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/users/authenticate"
+    }
+  ],
+  "aliases": []
+}

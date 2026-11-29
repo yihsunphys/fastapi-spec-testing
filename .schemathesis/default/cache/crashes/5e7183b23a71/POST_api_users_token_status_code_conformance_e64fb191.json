@@ -1,0 +1,100 @@
+{
+  "operation": "POST /api/users/token",
+  "method": "POST",
+  "path_template": "/api/users/token",
+  "fingerprint": "e64fb191",
+  "case_id": "IhjR3F",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/x-www-form-urlencoded' -d 'password=0000000000000000000000000000000000000000000000000000000000000000000000000&username=alice' http://localhost:3313/api/users/token",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users/token",
+      "url_template": "http://localhost:3313/api/users/token",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "IhjR3F",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Content-Length": "97"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:02:16 GMT",
+          "server": "uvicorn",
+          "content-length": "21",
+          "content-type": "text/plain; charset=utf-8"
+        },
+        "body": "Internal Server Error"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 500\nDocumented: 200, 401, 403, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001379900029860437,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "username"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "username",
+            "value": "alice",
+            "source_operation": "POST /api/users"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/token",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "password": "[Filtered]",
+          "username": "alice"
+        }
+      },
+      "media_type": "application/x-www-form-urlencoded",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/users/token"
+    }
+  ],
+  "aliases": []
+}

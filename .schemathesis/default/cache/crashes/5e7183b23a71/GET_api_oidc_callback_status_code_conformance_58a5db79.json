@@ -1,0 +1,88 @@
+{
+  "operation": "GET /api/oidc/callback",
+  "method": "GET",
+  "path_template": "/api/oidc/callback",
+  "fingerprint": "58a5db79",
+  "case_id": "JLnQZe",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/callback",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/oidc/callback",
+      "url_template": "http://localhost:3313/api/oidc/callback",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "JLnQZe"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "35",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"OIDC is not configured\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 404\nDocumented: 200"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0001569000305607915,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/oidc/callback",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/oidc/callback"
+    }
+  ],
+  "aliases": [
+    "DoFr3s"
+  ]
+}

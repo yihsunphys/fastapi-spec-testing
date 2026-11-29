@@ -1,0 +1,152 @@
+{
+  "operation": "POST /api/users/authenticate",
+  "method": "POST",
+  "path_template": "/api/users/authenticate",
+  "fingerprint": "eb3913eb",
+  "case_id": "4DOLWT",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"username\": \"alice\", \"password\": \"[Filtered]\"}' http://localhost:3313/api/users/authenticate",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users/authenticate",
+      "url_template": "http://localhost:3313/api/users/authenticate",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "NhzhX1",
+        "Content-Type": "application/json",
+        "Content-Length": "65"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:17 GMT",
+          "server": "uvicorn",
+          "content-length": "501",
+          "content-type": "application/json"
+        },
+        "body": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZWRmODQ0YS05NzJmLTQ2MTItYWJjZi00ZDA2ZmM0M2ZiZGYiLCJpYXQiOjE3OTU5MzIwMTgsImV4cCI6MTc5NTkzNTYxOCwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJtZW1iZXIifQ.bt7T6LVN83SD4du-Qk4xVnK2Q5IBtKa8t92clfRQXFU\",\"token_type\":\"bearer\",\"expires_in\":3600,\"user\":{\"uuid\":\"1edf844a-972f-4612-abcf-4d06fc43fbdf\",\"username\":\"alice\",\"email\":\"alice@example.com\",\"full_name\":\"Alice Example\",\"role\":\"member\",\"disabled\":false,\"is_guest\":false,\"has_usable_password\":true}}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.007020000019110739,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/authenticate",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "password": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/users/authenticate"
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users/authenticate",
+      "url_template": "http://localhost:3313/api/users/authenticate",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "4DOLWT",
+        "Content-Type": "application/json",
+        "Content-Length": "65"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:17 GMT",
+          "server": "uvicorn",
+          "content-length": "501",
+          "content-type": "application/json"
+        },
+        "body": "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZWRmODQ0YS05NzJmLTQ2MTItYWJjZi00ZDA2ZmM0M2ZiZGYiLCJpYXQiOjE3OTU5MzIwMTgsImV4cCI6MTc5NTkzNTYxOCwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJtZW1iZXIifQ.bt7T6LVN83SD4du-Qk4xVnK2Q5IBtKa8t92clfRQXFU\",\"token_type\":\"bearer\",\"expires_in\":3600,\"user\":{\"uuid\":\"1edf844a-972f-4612-abcf-4d06fc43fbdf\",\"username\":\"alice\",\"email\":\"alice@example.com\",\"full_name\":\"Alice Example\",\"role\":\"member\",\"disabled\":false,\"is_guest\":false,\"has_usable_password\":true}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "ignored_auth",
+          "status": "failure",
+          "message": "API accepts requests without authentication\n\nExpected 401 or 403, got `200 OK` for `POST /api/users/authenticate`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.007020000019110739,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/authenticate",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "password": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "POST /api/users/authenticate"
+    }
+  ],
+  "aliases": []
+}

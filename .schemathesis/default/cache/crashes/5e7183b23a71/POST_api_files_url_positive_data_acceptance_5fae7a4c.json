@@ -1,0 +1,85 @@
+{
+  "operation": "POST /api/files/url",
+  "method": "POST",
+  "path_template": "/api/files/url",
+  "fingerprint": "5fae7a4c",
+  "case_id": "ilTZgr",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"url\": \"https://example.com/file.pdf\"}' http://localhost:3313/api/files/url",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/url",
+      "url_template": "http://localhost:3313/api/files/url",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "ilTZgr",
+        "Content-Type": "application/json",
+        "Content-Length": "39"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:12 GMT",
+          "server": "uvicorn",
+          "content-length": "64",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Failed to download file: remote server returned 404\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0002631000243127346,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/url",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "url": "https://example.com/file.pdf"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/url"
+    }
+  ],
+  "aliases": []
+}

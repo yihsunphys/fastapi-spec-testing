@@ -1,0 +1,154 @@
+{
+  "operation": "GET /api/health/ready",
+  "method": "GET",
+  "path_template": "/api/health/ready",
+  "fingerprint": "d075e5d8",
+  "case_id": "HbdfIZ",
+  "code_sample": "curl -X GET http://localhost:3313/api/health/ready",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/health/ready",
+      "url_template": "http://localhost:3313/api/health/ready",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "m70s31"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "60",
+          "content-type": "application/json"
+        },
+        "body": "{\"status\":\"ready\",\"checks\":{\"database\":\"ok\",\"storage\":\"ok\"}}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.00010180007666349411,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/health/ready",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/health/ready"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/health/ready",
+      "url_template": "http://localhost:3313/api/health/ready",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "HbdfIZ"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "60",
+          "content-type": "application/json"
+        },
+        "body": "{\"status\":\"ready\",\"checks\":{\"database\":\"ok\",\"storage\":\"ok\"}}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "ignored_auth",
+          "status": "failure",
+          "message": "API accepts requests without authentication\n\nExpected 401 or 403, got `200 OK` for `GET /api/health/ready`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00010180007666349411,
+          "mode": "negative"
+        },
+        "components": {
+          "HEADER": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/health/ready",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "GET /api/health/ready"
+    }
+  ],
+  "aliases": [
+    "YfcA06"
+  ]
+}

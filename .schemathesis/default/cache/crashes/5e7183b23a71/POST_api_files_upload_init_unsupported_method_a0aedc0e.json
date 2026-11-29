@@ -1,0 +1,89 @@
+{
+  "operation": "POST /api/files/upload/init",
+  "method": "GET",
+  "path_template": "/api/files/upload/init",
+  "fingerprint": "a0aedc0e",
+  "case_id": "lfU7O7",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"filename\": \"large_video.mp4\", \"total_size\": 104857600, \"total_chunks\": 3}' http://localhost:3313/api/files/upload/init",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/files/upload/init",
+      "url_template": "http://localhost:3313/api/files/upload/init",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "lfU7O7",
+        "Content-Type": "application/json",
+        "Content-Length": "75"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:24 GMT",
+          "server": "uvicorn",
+          "content-length": "4276",
+          "content-type": "text/html; charset=utf-8"
+        },
+        "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->\n    <base href=\"/\" />\n    <script>window.__BASE_PATH__ = \"\";</script>\n    <link rel=\"icon\" id=\"favicon\" type=\"image/png\" sizes=\"32x32\" href=\"icons/favicon-32x32.png\" />\n    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"icons/favicon-16x16.png\" />\n    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"icons/apple-touch-icon.png\" />\n    <link rel=\"manifest\" href=\"site.webmanifest\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <meta name=\"mobile-web-app-capable\" content=\"yes\" />\n    <meta name=\"apple-mobile-web-app-title\" content=\"Transmute\" />\n    <meta name=\"theme-color\" content=\"#e32222\" />\n    <title>Transmute</title>\n    <!--\n      Blocking theme script \u2014 runs synchronously before the browser paints\n      anything, eliminating the flash of the default color scheme on refresh.\n      `transmute-theme` stores the active theme key; `transmute-theme-registry`\n      caches the full custom-theme list so we can synthesize their CSS\n      rules before React mounts (otherwise a custom theme would flash the\n      default colors until ThemeContext loads).\n    -->\n    <script>\n      (function () {\n        var BUILTINS = ['rubedo','citrinitas','viriditas','nigredo','albedo','aurora','caelum','argentum'];\n        var TOKENS = ['primary','primary_light','primary_dark','accent','success','success_light','success_dark','surface_dark','surface_light','text','text_muted'];\n        function hexToRgb(hex) {\n          if (typeof hex !== 'string') return '0 0 0';\n          var v = hex.replace(/^#/, '').toLowerCase();\n          if (v.length === 3) v = v.split('').map(function (c) { return c + c; }).join('');\n          if (!/^[0-9a-f]{6}$/.test(v)) return '0 0 0';\n          return parseInt(v.slice(0, 2), 16) + ' ' + parseInt(v.slice(2, 4), 16) + ' ' + parseInt(v.slice(4, 6), 16);\n        }\n        function injectCachedThemes() {\n          try {\n            var raw = localStorage.getItem('transmute-theme-registry');\n            if (!raw) return [];\n            var parsed = JSON.parse(raw);\n            var themes = (parsed && parsed.themes) || [];\n            if (!themes.length) return [];\n            var css = themes.map(function (theme) {\n              var safeKey = String(theme.key).replace(/[\\\\\"]/g, '\\\\$&');\n              var decls = TOKENS.map(function (tok) {\n                var cssVar = '--color-' + tok.replace(/_/g, '-');\n                var hex = theme.colors && theme.colors[tok];\n                return '  ' + cssVar + ': ' + hexToRgb(hex) + ';';\n              }).join('\\n');\n              // Use :root[data-theme=\"\u2026\"] (specificity 0,2,0) so the\n              // rule beats the bundled :root fallback (specificity 0,1,0)\n              // regardless of stylesheet load order.\n              return ':root[data-theme=\"' + safeKey + '\"] {\\n' + decls + '\\n}';\n            }).join('\\n\\n');\n            var style = document.createElement('style');\n            style.id = 'transmute-custom-themes';\n            style.textContent = css;\n            document.head.appendChild(style);\n            return themes.map(function (t) { return t.key; });\n          } catch (e) { return []; }\n        }\n        try {\n          var customKeys = injectCachedThemes();\n          var t = localStorage.getItem('transmute-theme');\n          if (t && (BUILTINS.indexOf(t) !== -1 || customKeys.indexOf(t) !== -1)) {\n            document.documentElement.setAttribute('data-theme', t);\n          }\n        } catch (e) {}\n      })()\n    </script>\n    <script type=\"module\" crossorigin src=\"./assets/index-e9BdEES3.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"./assets/rolldown-runtime-QTnfLwEv.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./assets/i18n-BqZCoyWx.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./assets/router-DvWdvVTn.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./assets/react-vendor-DAZZtPh7.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"./assets/icons-ChxeQ4_o.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"./assets/index-CR2HIoZk.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "unsupported_method",
+          "status": "failure",
+          "message": "Wrong response to undeclared method\n\nUnsupported method GET returned 200, expected 405 Method Not Allowed\n\nReturn 405 for methods not listed in the OpenAPI spec"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.300017513334751e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: GET",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/upload/init",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "filename": "large_video.mp4",
+          "total_size": 104857600,
+          "total_chunks": 3
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/upload/init"
+    }
+  ],
+  "aliases": []
+}

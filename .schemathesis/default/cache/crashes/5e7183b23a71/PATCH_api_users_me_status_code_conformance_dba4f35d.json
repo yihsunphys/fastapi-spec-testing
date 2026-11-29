@@ -1,0 +1,91 @@
+{
+  "operation": "PATCH /api/users/me",
+  "method": "PATCH",
+  "path_template": "/api/users/me",
+  "fingerprint": "dba4f35d",
+  "case_id": "LvQGx6",
+  "code_sample": "curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"username\": null, \"email\": \"alice@example.com\", \"full_name\": \"Alice Example\", \"password\": \"[Filtered]\", \"current_password\": \"[Filtered]\"}' http://localhost:3313/api/users/me",
+  "sequence": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:3313/api/users/me",
+      "url_template": "http://localhost:3313/api/users/me",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "LvQGx6",
+        "Content-Type": "application/json",
+        "Content-Length": "153"
+      },
+      "response": {
+        "status_code": 403,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:52 GMT",
+          "server": "uvicorn",
+          "content-length": "42",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Current password is incorrect\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 403\nDocumented: 200, 400, 401, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.890006337314844e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Object with valid 'username' value: Valid null value",
+            "location": null,
+            "parameter": "application/json",
+            "parameter_location": "BODY",
+            "scenario": "valid_object"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/me",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": null,
+          "email": "alice@example.com",
+          "full_name": "Alice Example",
+          "password": "[Filtered]",
+          "current_password": "[Filtered]"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PATCH /api/users/me"
+    }
+  ],
+  "aliases": []
+}

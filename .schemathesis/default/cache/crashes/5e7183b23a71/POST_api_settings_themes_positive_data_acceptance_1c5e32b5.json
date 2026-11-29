@@ -1,0 +1,100 @@
+{
+  "operation": "POST /api/settings/themes",
+  "method": "POST",
+  "path_template": "/api/settings/themes",
+  "fingerprint": "1c5e32b5",
+  "case_id": "mtwflb",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"name\": \"My Theme\", \"colors\": {\"primary\": \"#ef4444\", \"primary_light\": \"#f87171\", \"primary_dark\": \"#b91c1c\", \"accent\": \"#f59e0b\", \"success\": \"#22c55e\", \"success_light\": \"#4ade80\", \"success_dark\": \"#15803d\", \"surface_dark\": \"#0f172a\", \"surface_light\": \"#1e293b\", \"text\": \"#f8fafc\", \"text_muted\": \"#cbd5e1\"}}' http://localhost:3313/api/settings/themes",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/settings/themes",
+      "url_template": "http://localhost:3313/api/settings/themes",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "mtwflb",
+        "Content-Type": "application/json",
+        "Content-Length": "306"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:25 GMT",
+          "server": "uvicorn",
+          "content-length": "59",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"A custom theme named 'My Theme' already exists\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.01597920001950115,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Valid object",
+            "location": null,
+            "parameter": "application/json",
+            "parameter_location": "BODY",
+            "scenario": "valid_object"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/settings/themes",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": "My Theme",
+          "colors": {
+            "primary": "#ef4444",
+            "primary_light": "#f87171",
+            "primary_dark": "#b91c1c",
+            "accent": "#f59e0b",
+            "success": "#22c55e",
+            "success_light": "#4ade80",
+            "success_dark": "#15803d",
+            "surface_dark": "#0f172a",
+            "surface_light": "#1e293b",
+            "text": "#f8fafc",
+            "text_muted": "#cbd5e1"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/settings/themes"
+    }
+  ],
+  "aliases": []
+}

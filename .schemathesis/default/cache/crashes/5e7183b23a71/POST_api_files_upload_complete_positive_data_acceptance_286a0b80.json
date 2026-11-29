@@ -1,0 +1,99 @@
+{
+  "operation": "POST /api/files/upload/complete",
+  "method": "POST",
+  "path_template": "/api/files/upload/complete",
+  "fingerprint": "286a0b80",
+  "case_id": "GQ4Wuz",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"upload_id\": \"14c75280-051d-4fd2-ab87-efee34e73727\"}' http://localhost:3313/api/files/upload/complete",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/upload/complete",
+      "url_template": "http://localhost:3313/api/files/upload/complete",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "GQ4Wuz",
+        "Content-Type": "application/json",
+        "Content-Length": "53"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:01:36 GMT",
+          "server": "uvicorn",
+          "content-length": "28",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Missing chunk 1\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0014682000037282705,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "upload_id"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "uploadid",
+            "value": "14c75280-051d-4fd2-ab87-efee34e73727",
+            "source_operation": "POST /api/files/upload/init"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/upload/complete",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "upload_id": "14c75280-051d-4fd2-ab87-efee34e73727"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/upload/complete"
+    }
+  ],
+  "aliases": []
+}

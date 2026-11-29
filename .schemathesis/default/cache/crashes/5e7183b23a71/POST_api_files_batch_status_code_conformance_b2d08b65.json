@@ -1,0 +1,86 @@
+{
+  "operation": "POST /api/files/batch",
+  "method": "POST",
+  "path_template": "/api/files/batch",
+  "fingerprint": "b2d08b65",
+  "case_id": "289bkr",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"file_ids\": [\"123e4567-e89b-12d3-a456-426614174000\", \"987fcdeb-51a2-43f1-b789-123456789abc\"]}' http://localhost:3313/api/files/batch",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/batch",
+      "url_template": "http://localhost:3313/api/files/batch",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "289bkr",
+        "Content-Type": "application/json",
+        "Content-Length": "94"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00011079991236329079,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/batch",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "file_ids": [
+            "123e4567-e89b-12d3-a456-426614174000",
+            "987fcdeb-51a2-43f1-b789-123456789abc"
+          ]
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/batch"
+    }
+  ],
+  "aliases": []
+}

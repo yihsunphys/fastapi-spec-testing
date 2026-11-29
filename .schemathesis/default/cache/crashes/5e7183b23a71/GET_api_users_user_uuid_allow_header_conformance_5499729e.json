@@ -1,0 +1,102 @@
+{
+  "operation": "GET /api/users/{user_uuid}",
+  "method": "OPTIONS",
+  "path_template": "/api/users/{user_uuid}",
+  "fingerprint": "5499729e",
+  "case_id": "Z5LoVU",
+  "code_sample": "curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf",
+  "sequence": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf",
+      "url_template": "http://localhost:3313/api/users/{user_uuid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Z5LoVU",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:55 GMT",
+          "server": "uvicorn",
+          "allow": "GET",
+          "content-length": "31",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "allow_header_conformance",
+          "status": "failure",
+          "message": "Allow header mismatch\n\n`Allow: GET` does not match the schema. Missing documented methods: DELETE, PATCH\n\nList exactly the methods this resource supports in `Allow`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 8.00006091594696e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: OPTIONS",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "user_uuid",
+            "resource_name": "UserResponse",
+            "resource_field": "uuid",
+            "source_operation": "POST /api/users",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "user_uuid": "1edf844a-972f-4612-abcf-4d06fc43fbdf"
+          }
+        }
+      },
+      "path": "/api/users/{user_uuid}",
+      "path_parameters": {
+        "user_uuid": "1edf844a-972f-4612-abcf-4d06fc43fbdf"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/users/{user_uuid}"
+    }
+  ],
+  "aliases": []
+}

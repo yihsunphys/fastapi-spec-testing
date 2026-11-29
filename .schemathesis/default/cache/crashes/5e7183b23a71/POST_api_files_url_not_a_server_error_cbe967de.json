@@ -1,0 +1,87 @@
+{
+  "operation": "POST /api/files/url",
+  "method": "POST",
+  "path_template": "/api/files/url",
+  "fingerprint": "cbe967de",
+  "case_id": "9YLLcA",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"url\": \"\"}' http://localhost:3313/api/files/url",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/url",
+      "url_template": "http://localhost:3313/api/files/url",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "9YLLcA",
+        "Content-Type": "application/json",
+        "Content-Length": "11"
+      },
+      "response": {
+        "status_code": 500,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:01:37 GMT",
+          "server": "uvicorn",
+          "content-length": "66",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Upload failed: No suitable downloader found for URL: \"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "not_a_server_error",
+          "status": "failure",
+          "message": "Server error"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0007023999933153391,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/url",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "url": ""
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/url"
+    }
+  ],
+  "aliases": []
+}

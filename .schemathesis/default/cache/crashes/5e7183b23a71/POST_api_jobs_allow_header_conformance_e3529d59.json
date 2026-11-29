@@ -1,0 +1,95 @@
+{
+  "operation": "POST /api/jobs",
+  "method": "OPTIONS",
+  "path_template": "/api/jobs",
+  "fingerprint": "e3529d59",
+  "case_id": "GkMu8h",
+  "code_sample": "curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"id\": \"123e4567-e89b-12d3-a456-426614174000\", \"output_format\": \"png\", \"quality\": \"medium\"}' http://localhost:3313/api/jobs",
+  "sequence": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:3313/api/jobs",
+      "url_template": "http://localhost:3313/api/jobs",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "GkMu8h",
+        "Content-Type": "application/json",
+        "Content-Length": "91"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:25 GMT",
+          "server": "uvicorn",
+          "allow": "GET",
+          "content-length": "31",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "allow_header_conformance",
+          "status": "failure",
+          "message": "Allow header mismatch\n\n`Allow: GET` does not match the schema. Missing documented methods: POST\n\nList exactly the methods this resource supports in `Allow`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 2.700020559132099e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: OPTIONS",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "body",
+            "id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/jobs",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "id": "123e4567-e89b-12d3-a456-426614174000",
+          "output_format": "png",
+          "quality": "medium"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/jobs"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,97 @@
+{
+  "operation": "PUT /api/default-compression-levels",
+  "method": "PUT",
+  "path_template": "/api/default-compression-levels",
+  "fingerprint": "08029e6e",
+  "case_id": "9ANohj",
+  "code_sample": "curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00' http://localhost:3313/api/default-compression-levels\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3313/api/default-compression-levels",
+      "url_template": "http://localhost:3313/api/default-compression-levels",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "9ANohj",
+        "Content-Type": "application/json",
+        "Content-Length": "9"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:02:22 GMT",
+          "server": "uvicorn",
+          "content-length": "48",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"There was an error parsing the body\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 400\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0007855999283492565,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/default-compression-levels",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "base64",
+        "value": "AAAAAAAAAAAA"
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /api/default-compression-levels"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,85 @@
+{
+  "operation": "POST /api/files",
+  "method": "POST",
+  "path_template": "/api/files",
+  "fingerprint": "12310c37",
+  "case_id": "hfS3lt",
+  "code_sample": "curl -X POST -H 'Content-Type: multipart/form-data; boundary=bbb22a5a1a7202543010d9de884611ec' -d $'--bbb22a5a1a7202543010d9de884611ec\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file\"\\r\\n\\r\\n\\r\\n--bbb22a5a1a7202543010d9de884611ec--\\r\\n' http://localhost:3313/api/files\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'--bbb22a5a1a7202543010d9de884611ec\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file\"\\r\\n\\r\\n\\r\\n--bbb22a5a1a7202543010d9de884611ec--\\r\\n'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files",
+      "url_template": "http://localhost:3313/api/files",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "hfS3lt",
+        "Content-Length": "140",
+        "Content-Type": "multipart/form-data; boundary=870ffa841ca0d6727fddcd99b08c7be1"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:33 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 422, 500"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0021176000591367483,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Valid object",
+            "location": null,
+            "parameter": "multipart/form-data",
+            "parameter_location": "BODY",
+            "scenario": "valid_object"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "file": ""
+        }
+      },
+      "media_type": "multipart/form-data",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files"
+    }
+  ],
+  "aliases": []
+}

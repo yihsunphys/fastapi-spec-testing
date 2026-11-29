@@ -1,0 +1,154 @@
+{
+  "operation": "GET /api/health/info",
+  "method": "GET",
+  "path_template": "/api/health/info",
+  "fingerprint": "83713e40",
+  "case_id": "BHozyX",
+  "code_sample": "curl -X GET http://localhost:3313/api/health/info",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/health/info",
+      "url_template": "http://localhost:3313/api/health/info",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "XIL5bP"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "39",
+          "content-type": "application/json"
+        },
+        "body": "{\"name\":\"Transmute\",\"version\":\"v2.1.1\"}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 9.169999975711107e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/health/info",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/health/info"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/health/info",
+      "url_template": "http://localhost:3313/api/health/info",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "BHozyX"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "39",
+          "content-type": "application/json"
+        },
+        "body": "{\"name\":\"Transmute\",\"version\":\"v2.1.1\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "ignored_auth",
+          "status": "failure",
+          "message": "API accepts requests without authentication\n\nExpected 401 or 403, got `200 OK` for `GET /api/health/info`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 9.169999975711107e-05,
+          "mode": "negative"
+        },
+        "components": {
+          "HEADER": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/health/info",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "GET /api/health/info"
+    }
+  ],
+  "aliases": [
+    "czlCol"
+  ]
+}

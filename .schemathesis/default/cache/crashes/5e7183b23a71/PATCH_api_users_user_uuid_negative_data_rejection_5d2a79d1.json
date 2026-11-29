@@ -1,0 +1,122 @@
+{
+  "operation": "PATCH /api/users/{user_uuid}",
+  "method": "PATCH",
+  "path_template": "/api/users/{user_uuid}",
+  "fingerprint": "5d2a79d1",
+  "case_id": "YKGwtw",
+  "code_sample": "curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"username\": \"alice\", \"email\": \"alice@example.com\", \"full_name\": \"Alice Example\", \"password\": \"[Filtered]\", \"role\": \"admin\", \"disabled\": 0}' http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf",
+  "sequence": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf",
+      "url_template": "http://localhost:3313/api/users/{user_uuid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "YKGwtw",
+        "Content-Type": "application/json",
+        "Content-Length": "148"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:57 GMT",
+          "server": "uvicorn",
+          "content-length": "198",
+          "content-type": "application/json"
+        },
+        "body": "{\"uuid\":\"1edf844a-972f-4612-abcf-4d06fc43fbdf\",\"username\":\"alice\",\"email\":\"alice@example.com\",\"full_name\":\"Alice Example\",\"role\":\"admin\",\"disabled\":false,\"is_guest\":false,\"has_usable_password\":true}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: in body - disabled: Incorrect type"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00033389998134225607,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "disabled: Incorrect type",
+            "location": "/properties/disabled/anyOf/0/type",
+            "parameter": "application/json",
+            "parameter_location": "BODY",
+            "scenario": "incorrect_type"
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "user_uuid",
+            "resource_name": "UserResponse",
+            "resource_field": "uuid",
+            "source_operation": "GET /api/users",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          },
+          {
+            "location": "body",
+            "parameter_name": "username",
+            "resource_name": "UserResponse",
+            "resource_field": "username",
+            "source_operation": "GET /api/users",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "user_uuid": "1edf844a-972f-4612-abcf-4d06fc43fbdf"
+          }
+        }
+      },
+      "path": "/api/users/{user_uuid}",
+      "path_parameters": {
+        "user_uuid": "1edf844a-972f-4612-abcf-4d06fc43fbdf"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "email": "alice@example.com",
+          "full_name": "Alice Example",
+          "password": "[Filtered]",
+          "role": "admin",
+          "disabled": 0
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PATCH /api/users/{user_uuid}"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,82 @@
+{
+  "operation": "DELETE /api/files/all",
+  "method": "OPTIONS",
+  "path_template": "/api/files/all",
+  "fingerprint": "64fcaf9e",
+  "case_id": "sL11cN",
+  "code_sample": "curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/files/all",
+  "sequence": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:3313/api/files/all",
+      "url_template": "http://localhost:3313/api/files/all",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "sL11cN",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:43 GMT",
+          "server": "uvicorn",
+          "allow": "HEAD, GET",
+          "content-length": "31",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "allow_header_conformance",
+          "status": "failure",
+          "message": "Allow header mismatch\n\n`Allow: HEAD, GET` does not match the schema. Missing documented methods: DELETE\n\nList exactly the methods this resource supports in `Allow`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 1.600012183189392e-06,
+          "mode": "negative"
+        },
+        "components": {},
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: OPTIONS",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/all",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /api/files/all"
+    }
+  ],
+  "aliases": []
+}

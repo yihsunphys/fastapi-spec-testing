@@ -1,0 +1,87 @@
+{
+  "operation": "DELETE /api/default-qualities/{output_format}",
+  "method": "DELETE",
+  "path_template": "/api/default-qualities/{output_format}",
+  "fingerprint": "f4fd48f7",
+  "case_id": "7wPEBw",
+  "code_sample": "curl -X DELETE http://localhost:3313/api/default-qualities/0",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3313/api/default-qualities/0",
+      "url_template": "http://localhost:3313/api/default-qualities/{output_format}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "7wPEBw",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:36 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001185299945063889,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "output_format": "0"
+          }
+        }
+      },
+      "path": "/api/default-qualities/{output_format}",
+      "path_parameters": {
+        "output_format": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /api/default-qualities/{output_format}"
+    }
+  ],
+  "aliases": []
+}

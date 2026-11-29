@@ -1,0 +1,95 @@
+{
+  "operation": "GET /api/files/{file_id}",
+  "method": "OPTIONS",
+  "path_template": "/api/files/{file_id}",
+  "fingerprint": "1e20fd22",
+  "case_id": "Bb4ssG",
+  "code_sample": "curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/files/0",
+  "sequence": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:3313/api/files/0",
+      "url_template": "http://localhost:3313/api/files/{file_id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Bb4ssG",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:44 GMT",
+          "server": "uvicorn",
+          "allow": "HEAD, GET",
+          "content-length": "31",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "allow_header_conformance",
+          "status": "failure",
+          "message": "Allow header mismatch\n\n`Allow: HEAD, GET` does not match the schema. Missing documented methods: DELETE\n\nList exactly the methods this resource supports in `Allow`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 5.999929271638393e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: OPTIONS",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "file_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "file_id": "0"
+          }
+        }
+      },
+      "path": "/api/files/{file_id}",
+      "path_parameters": {
+        "file_id": "0"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/files/{file_id}"
+    }
+  ],
+  "aliases": []
+}

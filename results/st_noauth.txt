@@ -1,0 +1,1621 @@
+﻿Schemathesis v4.34.4
+????????????????????
+
+ ?? Loaded specification from http://localhost:3313/openapi.json (in 0.75s)
+
+     Base URL:         http://localhost:3313/
+     Specification:    Open API 3.1.0
+     Operations:       71 selected / 71 total
+
+ ?? API capabilities:
+
+     Supports NULL byte in headers:                            ??
+     Accepts backslash and control characters in URL paths:    ??
+
+ ?  Auth: POST /api/users failed: 401 {"detail":"Authentication is required
+ to create additional users"}; continuing without authentication
+
+ ?? Examples (in 1.03s)
+
+     ?? 2 passed  ??17 failed  ?? 52 skipped
+
+ ?? Coverage (in 5.75s)
+
+     ??2 passed  ??69 failed
+
+ ?? Fuzzing (in 26.79s)
+
+     ?? 2 passed  ??69 failed
+
+ ?? Stateful (in 9.34s)
+
+     Scenarios:    86
+     API Links:    0 covered / 61 selected / 61 total (61 inferred)
+
+     ??67 passed  ??19 failed
+
+=================================== FAILURES ===================================
+________________________ DELETE /api/api-keys/{key_id} _________________________
+1. Test Case ID: vRrigM
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/api-keys/0
+
+    st replay vRrigM
+
+____________________ DELETE /api/compression-jobs/{job_id} _____________________
+1. Test Case ID: P7ARxb
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/compression-jobs/0
+
+    st replay P7ARxb
+
+_________________________ DELETE /api/compressions/all _________________________
+1. Test Case ID: bNdq58
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/compressions/all
+
+    st replay bNdq58
+
+__________________ DELETE /api/compressions/{compression_id} ___________________
+1. Test Case ID: vIqKq3
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/compressions/0
+
+    st replay vIqKq3
+
+_________________________ DELETE /api/conversions/all __________________________
+1. Test Case ID: OxpNqX
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/conversions/all
+
+    st replay OxpNqX
+
+___________________ DELETE /api/conversions/{conversion_id} ____________________
+1. Test Case ID: QkHESJ
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/conversions/0
+
+    st replay QkHESJ
+
+____________ DELETE /api/default-compression-levels/{media_format} _____________
+1. Test Case ID: q2Jf7J
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/default-compression-levels/0
+
+    st replay q2Jf7J
+
+__________________ DELETE /api/default-formats/{input_format} __________________
+1. Test Case ID: Sq9CHo
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/default-formats/0
+
+    st replay Sq9CHo
+
+________________ DELETE /api/default-qualities/{output_format} _________________
+1. Test Case ID: 7wPEBw
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/default-qualities/0
+
+    st replay 7wPEBw
+
+____________________________ DELETE /api/files/all _____________________________
+1. Test Case ID: 9iWNSD
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/files/all
+
+    st replay 9iWNSD
+
+_________________________ DELETE /api/files/{file_id} __________________________
+1. Test Case ID: 2yhE8s
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/files/0
+
+    st replay 2yhE8s
+
+__________________________ DELETE /api/jobs/{job_id} ___________________________
+1. Test Case ID: Xy8cRF
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/jobs/0
+
+    st replay Xy8cRF
+
+______________________ DELETE /api/settings/themes/{key} _______________________
+1. Test Case ID: Up02wC
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 204, 403, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/settings/themes/0
+
+    st replay Up02wC
+
+________________________ DELETE /api/users/{user_uuid} _________________________
+1. Test Case ID: CveBoQ
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X DELETE http://localhost:3313/api/users/0
+
+    st replay CveBoQ
+
+______________________________ GET /api/api-keys _______________________________
+1. Test Case ID: X6LYZ2
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/api-keys
+
+    st replay X6LYZ2
+
+__________________________ GET /api/compression-jobs ___________________________
+1. Test Case ID: fvMTRL
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:3313/api/compression-jobs?status_filter='
+
+    st replay fvMTRL
+
+______________________ GET /api/compression-jobs/{job_id} ______________________
+1. Test Case ID: JXJoyY
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/compression-jobs/0
+
+    st replay JXJoyY
+
+________________________ GET /api/compressions/complete ________________________
+1. Test Case ID: kI1L26
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/compressions/complete
+
+    st replay kI1L26
+
+_____________________________ GET /api/compressors _____________________________
+1. Test Case ID: AvUmS6
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/compressors
+
+    st replay AvUmS6
+
+________________________ GET /api/conversions/complete _________________________
+1. Test Case ID: AqeyTp
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/conversions/complete
+
+    st replay AqeyTp
+
+_____________________________ GET /api/converters ______________________________
+1. Test Case ID: rrO0KJ
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/converters
+
+    st replay rrO0KJ
+
+_____________________ GET /api/default-compression-levels ______________________
+1. Test Case ID: tOdWNW
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/default-compression-levels
+
+    st replay tOdWNW
+
+___________________________ GET /api/default-formats ___________________________
+1. Test Case ID: XofE2a
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/default-formats
+
+    st replay XofE2a
+
+__________________________ GET /api/default-qualities __________________________
+1. Test Case ID: eLVRdM
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/default-qualities
+
+    st replay eLVRdM
+
+________________________________ GET /api/files ________________________________
+1. Test Case ID: m7vcUW
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/files
+
+    st replay m7vcUW
+
+_________________________ GET /api/files/config/upload _________________________
+1. Test Case ID: DXk1Fd
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/files/config/upload
+
+    st replay DXk1Fd
+
+___________________________ GET /api/files/{file_id} ___________________________
+1. Test Case ID: SNYrq2
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/files/0
+
+    st replay SNYrq2
+
+_____________________________ GET /api/health/info _____________________________
+1. Test Case ID: czlCol
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/info` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"name":"Transmute","version":"v2.1.1"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/health/info
+
+    st replay czlCol
+
+2. Test Case ID: 8X0reQ
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `Authorization` in header - violates `required` (was Authorization)
+
+[200] OK:
+
+    `{"name":"Transmute","version":"v2.1.1"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/info
+
+    st replay 8X0reQ
+
+_____________________________ GET /api/health/live _____________________________
+1. Test Case ID: NGDrQ0
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/live` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"status":"alive"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/health/live
+
+    st replay NGDrQ0
+
+2. Test Case ID: DKOOLT
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `Authorization` in header - violates `required` (was Authorization)
+
+[200] OK:
+
+    `{"status":"alive"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/live
+
+    st replay DKOOLT
+
+____________________________ GET /api/health/ready _____________________________
+1. Test Case ID: YfcA06
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/ready` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"status":"ready","checks":{"database":"ok","storage":"ok"}}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/health/ready
+
+    st replay YfcA06
+
+2. Test Case ID: TXi9Z3
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `Authorization` in header - violates `required` (was Authorization)
+
+[200] OK:
+
+    `{"status":"ready","checks":{"database":"ok","storage":"ok"}}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/ready
+
+    st replay TXi9Z3
+
+________________________________ GET /api/jobs _________________________________
+1. Test Case ID: JlaFfq
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET 'http://localhost:3313/api/jobs?status_filter='
+
+    st replay JlaFfq
+
+____________________________ GET /api/jobs/{job_id} ____________________________
+1. Test Case ID: LU5yYm
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/jobs/0
+
+    st replay LU5yYm
+
+____________________________ GET /api/oidc/callback ____________________________
+1. Test Case ID: DoFr3s
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"detail":"OIDC is not configured"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/callback
+
+    st replay DoFr3s
+
+_____________________________ GET /api/oidc/config _____________________________
+1. Test Case ID: 2vSYiv
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/oidc/config` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"enabled":false,"display_name":"SSO","allow_unauthenticated":false,"auto_launch":false}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/config
+
+    st replay 2vSYiv
+
+2. Test Case ID: SX1mOC
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `Authorization` in header - violates `required` (was Authorization)
+
+[200] OK:
+
+    `{"enabled":false,"display_name":"SSO","allow_unauthenticated":false,"auto_launch":false}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/oidc/config
+
+    st replay SX1mOC
+
+_____________________________ GET /api/oidc/login ______________________________
+1. Test Case ID: gdBDHI
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"detail":"OIDC is not configured"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/login
+
+    st replay gdBDHI
+
+______________________________ GET /api/settings _______________________________
+1. Test Case ID: gNGib9
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/settings
+
+    st replay gNGib9
+
+___________________________ GET /api/settings/themes ___________________________
+1. Test Case ID: rUb1gO
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/settings/themes
+
+    st replay rUb1gO
+
+________________________________ GET /api/stats ________________________________
+1. Test Case ID: oBgPS6
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 403
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/stats
+
+    st replay oBgPS6
+
+________________________________ GET /api/users ________________________________
+1. Test Case ID: YcpFCf
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/users
+
+    st replay YcpFCf
+
+_______________________ GET /api/users/bootstrap-status ________________________
+1. Test Case ID: FpzdY8
+
+- ST401 API accepts invalid authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/users/bootstrap-status` (generated auth likely invalid)
+
+[200] OK:
+
+    `{"requires_setup":false,"user_count":1}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/users/bootstrap-status
+
+    st replay FpzdY8
+
+2. Test Case ID: rEpYIE
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `Authorization` in header - violates `required` (was Authorization)
+
+[200] OK:
+
+    `{"requires_setup":false,"user_count":1}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/users/bootstrap-status
+
+    st replay rEpYIE
+
+__________________________ GET /api/users/{user_uuid} __________________________
+1. Test Case ID: PYgyl7
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/users/0
+
+    st replay PYgyl7
+
+__________________________ HEAD /api/files/{file_id} ___________________________
+1. Test Case ID: 1LBNKb
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    <EMPTY>
+
+Reproduce with:
+
+    curl -X HEAD http://localhost:3313/api/files/0
+
+    st replay 1LBNKb
+
+____________________________ OPTIONS /api/users/me _____________________________
+1. Test Case ID: c2wYHb
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PATCH
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS http://localhost:3313/api/users/me
+
+    st replay c2wYHb
+
+_____________________________ PATCH /api/settings ______________________________
+1. Test Case ID: hN6NqN
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Content-Type: application/json' -d '{"theme": "rubedo", "auto_download": false, "keep_originals": true, "cleanup_enabled": true, "cleanup_ttl_minutes": 60, "datetime_display_format": "DD/MM/YYYY - HH:mm:ss"}' http://localhost:3313/api/settings
+
+    st replay hN6NqN
+
+_________________________ PATCH /api/users/{user_uuid} _________________________
+1. Test Case ID: xNujmI
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Content-Type: application/json' -d '{"username": "alice", "email": "alice@example.com", "full_name": "Alice Example", "password": "[Filtered]", "role": "admin", "disabled": false}' http://localhost:3313/api/users/0
+
+    st replay xNujmI
+
+______________________________ POST /api/api-keys ______________________________
+1. Test Case ID: LN8Hv3
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "CI pipeline"}' http://localhost:3313/api/api-keys
+
+    st replay LN8Hv3
+
+2. Test Case ID: qit4mw
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'嚙穀x03嚙? http://localhost:3313/api/api-keys
+
+    ??  Request body contains non-printable characters. Actual value: b'\xef\xbf\xbd\x03\xef\xbf\xbd'
+
+    st replay qit4mw
+
+__________________________ POST /api/compression-jobs __________________________
+1. Test Case ID: H2XZao
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 400, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "compression_level": "balanced"}' http://localhost:3313/api/compression-jobs
+
+    st replay H2XZao
+
+__________________ POST /api/compression-jobs/{job_id}/cancel __________________
+1. Test Case ID: ERCPIB
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:3313/api/compression-jobs/0/cancel
+
+    st replay ERCPIB
+
+__________________ POST /api/compression-jobs/{job_id}/retry ___________________
+1. Test Case ID: HEDTXG
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:3313/api/compression-jobs/0/retry
+
+    st replay HEDTXG
+
+____________________________ POST /api/compressions ____________________________
+1. Test Case ID: grSZAa
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "compression_level": "balanced"}' http://localhost:3313/api/compressions
+
+    st replay grSZAa
+
+____________________________ POST /api/conversions _____________________________
+1. Test Case ID: 9dVVYH
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "quality": "medium", "output_format": "png"}' http://localhost:3313/api/conversions
+
+    st replay 9dVVYH
+
+_______________________________ POST /api/files ________________________________
+1. Test Case ID: hfS3lt
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422, 500
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data; boundary=bbb22a5a1a7202543010d9de884611ec' -d $'--bbb22a5a1a7202543010d9de884611ec\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--bbb22a5a1a7202543010d9de884611ec--\r\n' http://localhost:3313/api/files
+
+    ??  Request body contains non-printable characters. Actual value: b'--bbb22a5a1a7202543010d9de884611ec\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--bbb22a5a1a7202543010d9de884611ec--\r\n'
+
+    st replay hfS3lt
+
+2. Test Case ID: h0BwG2
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422, 500
+
+[400] Bad Request:
+
+    `{"detail":"Invalid multipart data."}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: multipart/form-data; boundary=4bea7452f2ee0b8418ae8c1020a88206' -d $'--4bea7452f2ee0b8418ae8c1020a88206\r\n--4bea7452f2ee0b8418ae8c1020a88206--\r\n' http://localhost:3313/api/files
+
+    ??  Request body contains non-printable characters. Actual value: b'--4bea7452f2ee0b8418ae8c1020a88206\r\n--4bea7452f2ee0b8418ae8c1020a88206--\r\n'
+
+    st replay h0BwG2
+
+____________________________ POST /api/files/batch _____________________________
+1. Test Case ID: 289bkr
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"file_ids": ["123e4567-e89b-12d3-a456-426614174000", "987fcdeb-51a2-43f1-b789-123456789abc"]}' http://localhost:3313/api/files/batch
+
+    st replay 289bkr
+
+2. Test Case ID: uX5TaV
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 404, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'"(嚙穀t嚙? http://localhost:3313/api/files/batch
+
+    ??  Request body contains non-printable characters. Actual value: b'"(\xef\xbf\xbd\t\xef\xbf\xbd'
+
+    st replay uX5TaV
+
+_________________________ POST /api/files/upload/chunk _________________________
+1. Test Case ID: K0ralj
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST 'http://localhost:3313/api/files/upload/chunk?upload_id=&chunk_index=0'
+
+    st replay K0ralj
+
+_______________________ POST /api/files/upload/complete ________________________
+1. Test Case ID: f62bZ3
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 404, 422, 500
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"upload_id": "123e4567-e89b-12d3-a456-426614174000"}' http://localhost:3313/api/files/upload/complete
+
+    st replay f62bZ3
+
+_________________________ POST /api/files/upload/init __________________________
+1. Test Case ID: va7WlD
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"filename": "large_video.mp4", "total_size": 104857600, "total_chunks": 3}' http://localhost:3313/api/files/upload/init
+
+    st replay va7WlD
+
+_____________________________ POST /api/files/url ______________________________
+1. Test Case ID: 1aOUlr
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422, 500
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"url": "https://example.com/file.pdf"}' http://localhost:3313/api/files/url
+
+    st replay 1aOUlr
+
+2. Test Case ID: ujPmJX
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422, 500
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'嚙踝蕭2嚙箠嚙踝蕭MW嚙穀x12嚙?r?唻嚙箴1C|T(' http://localhost:3313/api/files/url
+
+    ??  Request body contains non-printable characters. Actual value: b'\xef\xbf\xbd\xef\xbf\xbd2\xef\xbf\xbdi\xef\xbf\xbd\xef\xbf\xbdMW\xef\xbf\xbd\x12\xef\xbf\xbd:r\xd0\x8d\xd4\xa8\xef\xbf\xbde1C|T('
+
+    st replay ujPmJX
+
+3. Test Case ID: iqzkHr
+
+- ST108 Response violates schema
+
+    [{"ctx":{"error":"Expecting value"},"input":{},"loc":["body",0],"msg":"JSON decode error","type":"json_invalid"}] is not of type "string"
+
+    Validated against the response schema for status code 422.
+
+    Schema at /properties/detail:
+
+        {
+            "type": "string",
+            "title": "Detail",
+            "description": "Error message",
+            "example": "No converter found for jpg to png"
+        }
+
+    Value:
+
+        [
+            {
+                "type": "json_invalid",
+                "loc": [
+                    "body",
+                    0
+                ],
+                "msg": "JSON decode error",
+                "input": {},
+                "ctx": {
+                    "error": "Expecting value"
+                }
+            }
+        ]
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"json_invalid","loc":["body",0],"msg":"JSON decode error","input":{},"ctx":{"error":"Expecting value"}}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d $'\x00' http://localhost:3313/api/files/url
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00'
+
+    st replay iqzkHr
+
+___________________________ POST /api/guest/session ____________________________
+1. Test Case ID: qKt2Rk
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200
+
+[403] Forbidden:
+
+    `{"detail":"Guest access is not enabled"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3313/api/guest/session
+
+    st replay qKt2Rk
+
+________________________________ POST /api/jobs ________________________________
+1. Test Case ID: RmgpwG
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 400, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "output_format": "png", "quality": "medium"}' http://localhost:3313/api/jobs
+
+    st replay RmgpwG
+
+________________________ POST /api/jobs/{job_id}/cancel ________________________
+1. Test Case ID: K5n5Vv
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:3313/api/jobs/0/cancel
+
+    st replay K5n5Vv
+
+________________________ POST /api/jobs/{job_id}/retry _________________________
+1. Test Case ID: 6OOCkG
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 404, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST http://localhost:3313/api/jobs/0/retry
+
+    st replay 6OOCkG
+
+___________________________ POST /api/oidc/exchange ____________________________
+1. Test Case ID: RSMw3X
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"Invalid or expired OIDC code"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"code": ""}' http://localhost:3313/api/oidc/exchange
+
+    st replay RSMw3X
+
+__________________________ POST /api/settings/themes ___________________________
+1. Test Case ID: 7iWIyi
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 400, 403, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"name": "My Theme", "colors": {"primary": "#ef4444", "primary_light": "#f87171", "primary_dark": "#b91c1c", "accent": "#f59e0b", "success": "#22c55e", "success_light": "#4ade80", "success_dark": "#15803d", "surface_dark": "#0f172a", "surface_light": "#1e293b", "text": "#f8fafc", "text_muted": "#cbd5e1"}}' http://localhost:3313/api/settings/themes
+
+    st replay 7iWIyi
+
+_______________________________ POST /api/users ________________________________
+1. Test Case ID: nDlq62
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 201, 400, 409, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Authentication is required to create additional users"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"username": "alice", "email": "alice@example.com", "full_name": "Alice Example", "password": "[Filtered]", "role": "member", "disabled": false}' http://localhost:3313/api/users
+
+    st replay nDlq62
+
+_________________________ POST /api/users/authenticate _________________________
+1. Test Case ID: k1z9VV
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '嚙? http://localhost:3313/api/users/authenticate
+
+    st replay k1z9VV
+
+____________________________ POST /api/users/token _____________________________
+1. Test Case ID: wAaK9V
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"missing","loc":["body","username"],"msg":"Field required","input":null},{"type":"missing","loc":["body","password"],"msg":"Field required","input":null}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/x-www-form-urlencoded' -d 'grant_type=password&username=&password=&scope=&client_id=null&client_secret=' http://localhost:3313/api/users/token
+
+    st replay wAaK9V
+
+_____________________ PUT /api/default-compression-levels ______________________
+1. Test Case ID: id897b
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"media_format": "jpeg", "compression_level": "max"}' http://localhost:3313/api/default-compression-levels
+
+    st replay id897b
+
+___________________________ PUT /api/default-formats ___________________________
+1. Test Case ID: kqKMRR
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"input_format": "png", "output_format": "jpeg"}' http://localhost:3313/api/default-formats
+
+    st replay kqKMRR
+
+__________________________ PUT /api/default-qualities __________________________
+1. Test Case ID: PsqKm1
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"output_format": "jpeg", "quality": "high"}' http://localhost:3313/api/default-qualities
+
+    st replay PsqKm1
+
+________________________ PUT /api/settings/themes/{key} ________________________
+1. Test Case ID: HkJz3i
+
+- ST103 Undocumented status code
+
+    Received: 401
+    Documented: 200, 400, 403, 404, 422
+
+[401] Unauthorized:
+
+    `{"detail":"Not authenticated"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Content-Type: application/json' -d '{"name": "My Theme", "colors": {"primary": "#ef4444", "primary_light": "#f87171", "primary_dark": "#b91c1c", "accent": "#f59e0b", "success": "#22c55e", "success_light": "#4ade80", "success_dark": "#15803d", "surface_dark": "#0f172a", "surface_light": "#1e293b", "text": "#f8fafc", "text_muted": "#cbd5e1"}}' http://localhost:3313/api/settings/themes/0
+
+    st replay HkJz3i
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 62 operations returned only 401/403 responses
+
+401 Unauthorized (61 operations):
+  - DELETE /api/api-keys/{key_id}
+  - DELETE /api/compression-jobs/{job_id}
+  - DELETE /api/compressions/all
+  - DELETE /api/compressions/{compression_id}
+  - DELETE /api/conversions/all
+  - DELETE /api/conversions/{conversion_id}
+  - DELETE /api/default-compression-levels/{media_format}
+  - DELETE /api/default-formats/{input_format}
+  - DELETE /api/default-qualities/{output_format}
+  - DELETE /api/files/all
+  - DELETE /api/files/{file_id}
+  - DELETE /api/jobs/{job_id}
+  - DELETE /api/settings/themes/{key}
+  - DELETE /api/users/{user_uuid}
+  - GET /api/api-keys
+  - GET /api/compression-jobs
+  - GET /api/compression-jobs/{job_id}
+  - GET /api/compressions/complete
+  - GET /api/compressors
+  - GET /api/conversions/complete
+  - GET /api/converters
+  - GET /api/default-compression-levels
+  - GET /api/default-formats
+  - GET /api/default-qualities
+  - GET /api/files
+  - GET /api/files/config/upload
+  - GET /api/files/{file_id}
+  - GET /api/jobs
+  - GET /api/jobs/{job_id}
+  - GET /api/settings
+  - GET /api/settings/themes
+  - GET /api/stats
+  - GET /api/users
+  - GET /api/users/me
+  - GET /api/users/{user_uuid}
+  - HEAD /api/files/{file_id}
+  - PATCH /api/settings
+  - PATCH /api/users/me
+  - PATCH /api/users/{user_uuid}
+  - POST /api/api-keys
+  - POST /api/compression-jobs
+  - POST /api/compression-jobs/{job_id}/cancel
+  - POST /api/compression-jobs/{job_id}/retry
+  - POST /api/compressions
+  - POST /api/conversions
+  - POST /api/files
+  - POST /api/files/batch
+  - POST /api/files/upload/chunk
+  - POST /api/files/upload/complete
+  - POST /api/files/upload/init
+  - POST /api/files/url
+  - POST /api/jobs
+  - POST /api/jobs/{job_id}/cancel
+  - POST /api/jobs/{job_id}/retry
+  - POST /api/settings/themes
+  - POST /api/users
+  - POST /api/users/authenticate
+  - PUT /api/default-compression-levels
+  - PUT /api/default-formats
+  - PUT /api/default-qualities
+  - PUT /api/settings/themes/{key}
+403 Forbidden (1 operation):
+  - POST /api/guest/session
+
+? POST /api/users and POST /api/users/token look like a sign-up and login flow. Register an account, then add to schemathesis.toml:
+
+    [auth.dynamic.openapi.BearerAuth]
+    path = "/api/users/token"
+    payload = { password = "${LOGIN_PASSWORD}", username = "${LOGIN_USERNAME}" }
+    payload_content_type = "application/x-www-form-urlencoded"
+    extract_selector = "/access_token"
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 71/71
+  Tested: 71
+
+Test Phases:
+  ??Examples
+  ??Coverage
+  ??Fuzzing
+  ??Stateful
+
+Failures:
+  ??ST401 API accepts invalid authentication: 5
+  ??ST108 Response violates schema: 1
+  ??ST205 Allow header mismatch: 1
+  ??ST202 Schema-valid request rejected: 2
+  ??ST201 Schema-violating request accepted: 5
+  ??ST103 Undocumented status code: 67
+
+For more information, run `st explain <code>` for ST103, ST108, ST201, ST202, ST205, ST401.
+
+Warnings:
+  ?? Authentication failed: 62 operations returned only 401/403 responses
+
+Test cases:
+  1232 generated, 80 found 81 unique failures
+
+Seed: 13352226882712175669481096838493831221
+
+======================= 81 failures, 1 warning in 45.52s =======================
+

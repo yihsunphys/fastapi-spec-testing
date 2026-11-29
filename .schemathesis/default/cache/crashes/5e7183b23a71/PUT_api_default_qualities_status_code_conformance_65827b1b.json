@@ -1,0 +1,84 @@
+{
+  "operation": "PUT /api/default-qualities",
+  "method": "PUT",
+  "path_template": "/api/default-qualities",
+  "fingerprint": "65827b1b",
+  "case_id": "PsqKm1",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"output_format\": \"jpeg\", \"quality\": \"high\"}' http://localhost:3313/api/default-qualities",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3313/api/default-qualities",
+      "url_template": "http://localhost:3313/api/default-qualities",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "PsqKm1",
+        "Content-Type": "application/json",
+        "Content-Length": "44"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0001365999924018979,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/default-qualities",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "output_format": "jpeg",
+          "quality": "high"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /api/default-qualities"
+    }
+  ],
+  "aliases": []
+}

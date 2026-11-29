@@ -1,0 +1,92 @@
+{
+  "operation": "PATCH /api/users/{user_uuid}",
+  "method": "PATCH",
+  "path_template": "/api/users/{user_uuid}",
+  "fingerprint": "a980ac5c",
+  "case_id": "xNujmI",
+  "code_sample": "curl -X PATCH -H 'Content-Type: application/json' -d '{\"username\": \"alice\", \"email\": \"alice@example.com\", \"full_name\": \"Alice Example\", \"password\": \"[Filtered]\", \"role\": \"admin\", \"disabled\": false}' http://localhost:3313/api/users/0",
+  "sequence": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:3313/api/users/0",
+      "url_template": "http://localhost:3313/api/users/{user_uuid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "xNujmI",
+        "Content-Type": "application/json",
+        "Content-Length": "152"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:33 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 400, 404, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0017457000212743878,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/{user_uuid}",
+      "path_parameters": {
+        "user_uuid": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "email": "alice@example.com",
+          "full_name": "Alice Example",
+          "password": "[Filtered]",
+          "role": "admin",
+          "disabled": false
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PATCH /api/users/{user_uuid}"
+    }
+  ],
+  "aliases": []
+}

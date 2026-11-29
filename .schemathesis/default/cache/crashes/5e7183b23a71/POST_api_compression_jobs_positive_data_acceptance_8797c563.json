@@ -1,0 +1,100 @@
+{
+  "operation": "POST /api/compression-jobs",
+  "method": "POST",
+  "path_template": "/api/compression-jobs",
+  "fingerprint": "8797c563",
+  "case_id": "301p6H",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"id\": \"4848b749-de1a-4380-ae79-8f7860b9f65e\", \"compression_level\": null}' http://localhost:3313/api/compression-jobs",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/compression-jobs",
+      "url_template": "http://localhost:3313/api/compression-jobs",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "301p6H",
+        "Content-Type": "application/json",
+        "Content-Length": "73"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:08:16 GMT",
+          "server": "uvicorn",
+          "content-length": "40",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"No compressor found for txt\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.003894799971021712,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "id"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "id",
+            "value": "4848b749-de1a-4380-ae79-8f7860b9f65e",
+            "source_operation": "POST /api/files"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/compression-jobs",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "id": "4848b749-de1a-4380-ae79-8f7860b9f65e",
+          "compression_level": null
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/compression-jobs"
+    }
+  ],
+  "aliases": []
+}

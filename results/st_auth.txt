@@ -1,0 +1,1668 @@
+﻿Schemathesis v4.34.4
+????????????????????
+
+ ?? Loaded specification from http://localhost:3313/openapi.json (in 0.57s)
+
+     Base URL:         http://localhost:3313/
+     Specification:    Open API 3.1.0
+     Operations:       71 selected / 71 total
+
+ ?? API capabilities:
+
+     Supports NULL byte in headers:                            ??
+     Accepts backslash and control characters in URL paths:    ??
+     Cache:                                                    2 requests
+                                                               replayed
+
+ ?? Examples (in 9.13s)
+
+     ??17 passed  ?? 2 failed  ?? 52 skipped
+
+ ?? Coverage (in 38.28s)
+
+     ??20 passed  ??51 failed
+
+ ?? Fuzzing (in 341.74s)
+
+     ??47 passed  ??24 failed
+
+ ?? Stateful (in 135.60s)
+
+     Scenarios:    155
+     API Links:    11 covered / 61 selected / 61 total (61 inferred)
+
+     ??144 passed  ??11 failed
+
+=================================== FAILURES ===================================
+________________________ DELETE /api/users/{user_uuid} _________________________
+1. Test Case ID: 84VPHe
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 404, 422
+
+[400] Bad Request:
+
+    `{"detail":"Cannot delete your own account"}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b
+
+    st replay 84VPHe
+
+__________________________ GET /api/api-keys/{key_id} __________________________
+1. Test Case ID: fElQy7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/api-keys/cb9103b4-5e64-4760-8c32-ced3abf16ac0
+
+    st replay fElQy7
+
+__________________ GET /api/compression-jobs/{job_id}/cancel ___________________
+1. Test Case ID: Ir1KsN
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/compression-jobs/0/cancel
+
+    st replay Ir1KsN
+
+___________________ GET /api/compression-jobs/{job_id}/retry ___________________
+1. Test Case ID: 1SdGxz
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/compression-jobs/0/retry
+
+    st replay 1SdGxz
+
+____________________________ GET /api/compressions _____________________________
+1. Test Case ID: VFXj8q
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "compression_level": "balanced"}' http://localhost:3313/api/compressions
+
+    st replay VFXj8q
+
+__________________________ GET /api/compressions/all ___________________________
+1. Test Case ID: YBlpoS
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/compressions/all
+
+    st replay YBlpoS
+
+____________________ GET /api/compressions/{compression_id} ____________________
+1. Test Case ID: 6A7J2e
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/compressions/0
+
+    st replay 6A7J2e
+
+_____________________________ GET /api/conversions _____________________________
+1. Test Case ID: cHiYjq
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "quality": "medium", "output_format": "png"}' http://localhost:3313/api/conversions
+
+    st replay cHiYjq
+
+___________________________ GET /api/conversions/all ___________________________
+1. Test Case ID: Dm506O
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/conversions/all
+
+    st replay Dm506O
+
+_____________________ GET /api/conversions/{conversion_id} _____________________
+1. Test Case ID: Yiqitq
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/conversions/0
+
+    st replay Yiqitq
+
+______________ GET /api/default-compression-levels/{media_format} ______________
+1. Test Case ID: 4hC2Mv
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/default-compression-levels/0
+
+    st replay 4hC2Mv
+
+___________________ GET /api/default-formats/{input_format} ____________________
+1. Test Case ID: GN3JIx
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/default-formats/0
+
+    st replay GN3JIx
+
+__________________ GET /api/default-qualities/{output_format} __________________
+1. Test Case ID: zXV2pB
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/default-qualities/0
+
+    st replay zXV2pB
+
+__________________________ GET /api/files/upload/init __________________________
+1. Test Case ID: lfU7O7
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"filename": "large_video.mp4", "total_size": 104857600, "total_chunks": 3}' http://localhost:3313/api/files/upload/init
+
+    st replay lfU7O7
+
+_____________________________ GET /api/health/info _____________________________
+1. Test Case ID: BHozyX
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/info`
+
+[200] OK:
+
+    `{"name":"Transmute","version":"v2.1.1"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/info
+
+    st replay BHozyX
+
+_____________________________ GET /api/health/live _____________________________
+1. Test Case ID: JSU08S
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/live`
+
+[200] OK:
+
+    `{"status":"alive"}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/live
+
+    st replay JSU08S
+
+____________________________ GET /api/health/ready _____________________________
+1. Test Case ID: HbdfIZ
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/health/ready`
+
+[200] OK:
+
+    `{"status":"ready","checks":{"database":"ok","storage":"ok"}}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/health/ready
+
+    st replay HbdfIZ
+
+________________________ GET /api/jobs/{job_id}/cancel _________________________
+1. Test Case ID: i2JcaU
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/jobs/0/cancel
+
+    st replay i2JcaU
+
+_________________________ GET /api/jobs/{job_id}/retry _________________________
+1. Test Case ID: oIDsad
+
+- ST204 Wrong response to undeclared method
+
+    Unsupported method GET returned 200, expected 405 Method Not Allowed
+
+    Return 405 for methods not listed in the OpenAPI spec
+
+[200] OK:
+
+    `<!doctype html>
+    <html lang="en">
+      <head>
+        <meta charset="UTF-8" />
+        <!-- Sub-path support: both rewritten at runtime by the backend (no-op at root). -->
+        <base href="/" />
+        <script>window.__BASE_PATH__ = "";</script>
+        <link rel="icon" id="favicon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+        <link r // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/jobs/0/retry
+
+    st replay oIDsad
+
+____________________________ GET /api/oidc/callback ____________________________
+1. Test Case ID: JLnQZe
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"detail":"OIDC is not configured"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/callback
+
+    st replay JLnQZe
+
+_____________________________ GET /api/oidc/config _____________________________
+1. Test Case ID: lM5rkQ
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/oidc/config`
+
+[200] OK:
+
+    `{"enabled":false,"display_name":"SSO","allow_unauthenticated":false,"auto_launch":false}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/oidc/config
+
+    st replay lM5rkQ
+
+_____________________________ GET /api/oidc/login ______________________________
+1. Test Case ID: IrZvGJ
+
+- ST103 Undocumented status code
+
+    Received: 404
+    Documented: 200
+
+[404] Not Found:
+
+    `{"detail":"OIDC is not configured"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/login
+
+    st replay IrZvGJ
+
+_______________________ GET /api/users/bootstrap-status ________________________
+1. Test Case ID: 8LuKEa
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `GET /api/users/bootstrap-status`
+
+[200] OK:
+
+    `{"requires_setup":false,"user_count":2}`
+
+Reproduce with:
+
+    curl -X GET http://localhost:3313/api/users/bootstrap-status
+
+    st replay 8LuKEa
+
+____________________________ OPTIONS /api/api-keys _____________________________
+1. Test Case ID: zoYKou
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: POST
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "CI pipeline"}' http://localhost:3313/api/api-keys
+
+    st replay zoYKou
+
+________________________ OPTIONS /api/compression-jobs _________________________
+1. Test Case ID: oXYRKH
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: POST
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "compression_level": "balanced"}' http://localhost:3313/api/compression-jobs
+
+    st replay oXYRKH
+
+____________________ OPTIONS /api/compression-jobs/{job_id} ____________________
+1. Test Case ID: XxZxW5
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: DELETE
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/compression-jobs/0
+
+    st replay XxZxW5
+
+___________________ OPTIONS /api/default-compression-levels ____________________
+1. Test Case ID: VBdPLA
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PUT
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"media_format": "jpeg", "compression_level": "max"}' http://localhost:3313/api/default-compression-levels
+
+    st replay VBdPLA
+
+_________________________ OPTIONS /api/default-formats _________________________
+1. Test Case ID: 4zzHGn
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PUT
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"input_format": "png", "output_format": "jpeg"}' http://localhost:3313/api/default-formats
+
+    st replay 4zzHGn
+
+________________________ OPTIONS /api/default-qualities ________________________
+1. Test Case ID: IyQueL
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PUT
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"output_format": "jpeg", "quality": "high"}' http://localhost:3313/api/default-qualities
+
+    st replay IyQueL
+
+____________________________ OPTIONS /api/files/all ____________________________
+1. Test Case ID: sL11cN
+
+- ST205 Allow header mismatch
+
+    `Allow: HEAD, GET` does not match the schema. Missing documented methods: DELETE
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/files/all
+
+    st replay sL11cN
+
+___________________________ OPTIONS /api/files/batch ___________________________
+1. Test Case ID: gstJs1
+
+- ST205 Allow header mismatch
+
+    `Allow: HEAD, GET` does not match the schema. Missing documented methods: POST
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"file_ids": ["123e4567-e89b-12d3-a456-426614174000", "987fcdeb-51a2-43f1-b789-123456789abc"]}' http://localhost:3313/api/files/batch
+
+    st replay gstJs1
+
+_________________________ OPTIONS /api/files/{file_id} _________________________
+1. Test Case ID: Bb4ssG
+
+- ST205 Allow header mismatch
+
+    `Allow: HEAD, GET` does not match the schema. Missing documented methods: DELETE
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/files/0
+
+    st replay Bb4ssG
+
+______________________________ OPTIONS /api/jobs _______________________________
+1. Test Case ID: GkMu8h
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: POST
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"id": "123e4567-e89b-12d3-a456-426614174000", "output_format": "png", "quality": "medium"}' http://localhost:3313/api/jobs
+
+    st replay GkMu8h
+
+__________________________ OPTIONS /api/jobs/{job_id} __________________________
+1. Test Case ID: TxtTCA
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: DELETE
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/jobs/0
+
+    st replay TxtTCA
+
+____________________________ OPTIONS /api/settings _____________________________
+1. Test Case ID: LwcBOp
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PATCH
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/settings
+
+    st replay LwcBOp
+
+______________________ OPTIONS /api/settings/themes/{key} ______________________
+1. Test Case ID: KJDGOj
+
+- ST205 Allow header mismatch
+
+    `Allow: PUT` does not match the schema. Missing documented methods: DELETE
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "My Theme", "colors": null}' http://localhost:3313/api/settings/themes/0
+
+    st replay KJDGOj
+
+______________________________ OPTIONS /api/users ______________________________
+1. Test Case ID: UrCxhC
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: POST
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "alice", "email": "alice@example.com", "full_name": "Alice Example", "password": "[Filtered]", "role": "member", "disabled": false}' http://localhost:3313/api/users
+
+    st replay UrCxhC
+
+____________________________ OPTIONS /api/users/me _____________________________
+1. Test Case ID: 6Mdqbn
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: PATCH
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/users/me
+
+    st replay 6Mdqbn
+
+________________________ OPTIONS /api/users/{user_uuid} ________________________
+1. Test Case ID: Z5LoVU
+
+- ST205 Allow header mismatch
+
+    `Allow: GET` does not match the schema. Missing documented methods: DELETE, PATCH
+
+    List exactly the methods this resource supports in `Allow`
+
+[405] Method Not Allowed:
+
+    `{"detail":"Method Not Allowed"}`
+
+Reproduce with:
+
+    curl -X OPTIONS -H 'Authorization: [Filtered]' http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf
+
+    st replay Z5LoVU
+
+_____________________________ PATCH /api/settings ______________________________
+1. Test Case ID: tkjjff
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - cleanup_ttl_minutes: Incorrect type
+
+[200] OK:
+
+    `{"theme":"rubedo","auto_download":false,"keep_originals":true,"cleanup_enabled":true,"cleanup_ttl_minutes":0,"datetime_display_format":"DD/MM/YYYY - HH:mm:ss"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"theme": "rubedo", "auto_download": false, "keep_originals": true, "cleanup_enabled": true, "cleanup_ttl_minutes": false, "datetime_display_format": "DD/MM/YYYY - HH:mm:ss"}' http://localhost:3313/api/settings
+
+    st replay tkjjff
+
+2. Test Case ID: 8wV3hl
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Datetime display format must not be empty"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"auto_download": null, "datetime_display_format": "", "keep_originals": null}' http://localhost:3313/api/settings
+
+    st replay 8wV3hl
+
+_____________________________ PATCH /api/users/me ______________________________
+1. Test Case ID: LvQGx6
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200, 400, 401, 409, 422
+
+[403] Forbidden:
+
+    `{"detail":"Current password is incorrect"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": null, "email": "alice@example.com", "full_name": "Alice Example", "password": "[Filtered]", "current_password": "[Filtered]"}' http://localhost:3313/api/users/me
+
+    st replay LvQGx6
+
+_________________________ PATCH /api/users/{user_uuid} _________________________
+1. Test Case ID: YKGwtw
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - disabled: Incorrect type
+
+[200] OK:
+
+    `{"uuid":"1edf844a-972f-4612-abcf-4d06fc43fbdf","username":"alice","email":"alice@example.com","full_name":"Alice Example","role":"admin","disabled":false,"is_guest":false,"has_usable_password":true}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "alice", "email": "alice@example.com", "full_name": "Alice Example", "password": "[Filtered]", "role": "admin", "disabled": 0}' http://localhost:3313/api/users/1edf844a-972f-4612-abcf-4d06fc43fbdf
+
+    st replay YKGwtw
+
+2. Test Case ID: Y5QewW
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 4 additional properties not defined in the schema (``, `    ``, `?@` and 1 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"detail":"Cannot demote your own admin account"}`
+
+Reproduce with:
+
+    curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": [null, [true], {"\u0017\u0001\u0084\ud9df\udc88": null}], "\u00cd@": [null, 826, false], "\f`": [false, [null, false, -137092125]], "\u00e6\uda51\ude82\u0013": [], "disabled": false, "full_name": "\udbb5\udc9f", "password": "[Filtered]", "username": "\u0086\u00e5\"", "role": "member"}' http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b
+
+    st replay Y5QewW
+
+______________________________ POST /api/api-keys ______________________________
+1. Test Case ID: Gm5j7c
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 201, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' http://localhost:3313/api/api-keys
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+
+    st replay Gm5j7c
+
+_______________________________ POST /api/files ________________________________
+1. Test Case ID: jxvvAj
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":"File has no supported conversions for the detected media type"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=bbb22a5a1a7202543010d9de884611ec' -d $'--bbb22a5a1a7202543010d9de884611ec\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--bbb22a5a1a7202543010d9de884611ec--\r\n' http://localhost:3313/api/files
+
+    ??  Request body contains non-printable characters. Actual value: b'--bbb22a5a1a7202543010d9de884611ec\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\r\n--bbb22a5a1a7202543010d9de884611ec--\r\n'
+
+    st replay jxvvAj
+
+____________________________ POST /api/files/batch _____________________________
+1. Test Case ID: WMh8Lt
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 404, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00\x00\x00\x00\x00' http://localhost:3313/api/files/batch
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00\x00\x00\x00\x00'
+
+    st replay WMh8Lt
+
+_________________________ POST /api/files/upload/chunk _________________________
+1. Test Case ID: MP9vYs
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Invalid upload_id format"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' 'http://localhost:3313/api/files/upload/chunk?upload_id=&chunk_index=0'
+
+    st replay MP9vYs
+
+_______________________ POST /api/files/upload/complete ________________________
+1. Test Case ID: 3p347O
+
+- ST108 Response violates schema
+
+    [{"input":null,"loc":["body"],"msg":"Field required","type":"missing"}] is not of type "string"
+
+    Validated against the response schema for status code 422.
+
+    Schema at /properties/detail:
+
+        {
+            "type": "string",
+            "title": "Detail",
+            "description": "Error message",
+            "example": "No converter found for jpg to png"
+        }
+
+    Value:
+
+        [
+            {
+                "type": "missing",
+                "loc": [
+                    "body"
+                ],
+                "msg": "Field required",
+                "input": null
+            }
+        ]
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"missing","loc":["body"],"msg":"Field required","input":null}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3313/api/files/upload/complete
+
+    st replay 3p347O
+
+2. Test Case ID: GQ4Wuz
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Missing chunk 1"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"upload_id": "14c75280-051d-4fd2-ab87-efee34e73727"}' http://localhost:3313/api/files/upload/complete
+
+    st replay GQ4Wuz
+
+_________________________ POST /api/files/upload/init __________________________
+1. Test Case ID: FSR2FY
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"total_size must be positive"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"filename": "", "total_chunks": 0, "total_size": 0}' http://localhost:3313/api/files/upload/init
+
+    st replay FSR2FY
+
+_____________________________ POST /api/files/url ______________________________
+1. Test Case ID: ilTZgr
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":"Failed to download file: remote server returned 404"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"url": "https://example.com/file.pdf"}' http://localhost:3313/api/files/url
+
+    st replay ilTZgr
+
+2. Test Case ID: nUJqfM
+
+- ST108 Response violates schema
+
+    [{"ctx":{"error":"Expecting value"},"input":{},"loc":["body",0],"msg":"JSON decode error","type":"json_invalid"}] is not of type "string"
+
+    Validated against the response schema for status code 422.
+
+    Schema at /properties/detail:
+
+        {
+            "type": "string",
+            "title": "Detail",
+            "description": "Error message",
+            "example": "No converter found for jpg to png"
+        }
+
+    Value:
+
+        [
+            {
+                "type": "json_invalid",
+                "loc": [
+                    "body",
+                    0
+                ],
+                "msg": "JSON decode error",
+                "input": {},
+                "ctx": {
+                    "error": "Expecting value"
+                }
+            }
+        ]
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"json_invalid","loc":["body",0],"msg":"JSON decode error","input":{},"ctx":{"error":"Expecting value"}}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://localhost:3313/api/files/url
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00'
+
+    st replay nUJqfM
+
+3. Test Case ID: 9YLLcA
+
+- ST101 Server error
+
+[500] Internal Server Error:
+
+    `{"detail":"Upload failed: No suitable downloader found for URL: "}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"url": ""}' http://localhost:3313/api/files/url
+
+    st replay 9YLLcA
+
+___________________________ POST /api/guest/session ____________________________
+1. Test Case ID: uOVHUS
+
+- ST103 Undocumented status code
+
+    Received: 403
+    Documented: 200
+
+[403] Forbidden:
+
+    `{"detail":"Guest access is not enabled"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' http://localhost:3313/api/guest/session
+
+    st replay uOVHUS
+
+___________________________ POST /api/oidc/exchange ____________________________
+1. Test Case ID: RIFdj9
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"Invalid or expired OIDC code"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"code": ""}' http://localhost:3313/api/oidc/exchange
+
+    st replay RIFdj9
+
+__________________________ POST /api/settings/themes ___________________________
+1. Test Case ID: mtwflb
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"A custom theme named 'My Theme' already exists"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "My Theme", "colors": {"primary": "#ef4444", "primary_light": "#f87171", "primary_dark": "#b91c1c", "accent": "#f59e0b", "success": "#22c55e", "success_light": "#4ade80", "success_dark": "#15803d", "surface_dark": "#0f172a", "surface_light": "#1e293b", "text": "#f8fafc", "text_muted": "#cbd5e1"}}' http://localhost:3313/api/settings/themes
+
+    st replay mtwflb
+
+_________________________ POST /api/users/authenticate _________________________
+1. Test Case ID: 4DOLWT
+
+- ST401 API accepts requests without authentication
+
+    Expected 401 or 403, got `200 OK` for `POST /api/users/authenticate`
+
+[200] OK:
+
+    `{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxZWRmODQ0YS05NzJmLTQ2MTItYWJjZi00ZDA2ZmM0M2ZiZGYiLCJpYXQiOjE3OTU5MzIwMTgsImV4cCI6MTc5NTkzNTYxOCwidXNlcm5hbWUiOiJhbGljZSIsInJvbGUiOiJtZW1iZXIifQ.bt7T6LVN83SD4du-Qk4xVnK2Q5IBtKa8t92clfRQXFU","token_type":"bearer","expires_in":3600,"user":{"uuid":"1edf844a-972f-4612-abcf-4d06fc43fbdf","username":"alice","email":"alice@example.com","full_name":"Alice Example","role":"member","disabled":false,"is_guest":false,"has_usable_password":true}}`
+
+Reproduce with:
+
+    curl -X POST -H 'Content-Type: application/json' -d '{"username": "alice", "password": "[Filtered]"}' http://localhost:3313/api/users/authenticate
+
+    st replay 4DOLWT
+
+2. Test Case ID: POmjME
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"username": "alice", "password": "[Filtered]"}' http://localhost:3313/api/users/authenticate
+
+    st replay POmjME
+
+3. Test Case ID: AUUcXi
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 401, 403, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '嚙? http://localhost:3313/api/users/authenticate
+
+    st replay AUUcXi
+
+____________________________ POST /api/users/token _____________________________
+1. Test Case ID: nVYx8h
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"string_pattern_mismatch","loc":["body","grant_type"],"msg":"String should match pattern '^password$'","input":"null","ctx":{"pattern":"^password$"}}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/x-www-form-urlencoded' -d 'grant_type=null&username=0&password=0&scope=&client_id=null&client_secret=' http://localhost:3313/api/users/token
+
+    st replay nVYx8h
+
+2. Test Case ID: IhjR3F
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 401, 403, 422
+
+[500] Internal Server Error:
+
+    `Internal Server Error`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/x-www-form-urlencoded' -d 'password=0000000000000000000000000000000000000000000000000000000000000000000000000&username=alice' http://localhost:3313/api/users/token
+
+    st replay IhjR3F
+
+_____________________ PUT /api/default-compression-levels ______________________
+1. Test Case ID: 9ANohj
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00\x00\x00\x00\x00\x00\x00\x00\x00' http://localhost:3313/api/default-compression-levels
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00\x00\x00\x00\x00\x00\x00\x00\x00'
+
+    st replay 9ANohj
+
+___________________________ PUT /api/default-formats ___________________________
+1. Test Case ID: 2UT1V5
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00\x00\x00\x00\x00' http://localhost:3313/api/default-formats
+
+    ??  Request body contains non-printable characters. Actual value: b'\x00\x00\x00\x00\x00'
+
+    st replay 2UT1V5
+
+__________________________ PUT /api/default-qualities __________________________
+1. Test Case ID: sCzJDY
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '嚙? http://localhost:3313/api/default-qualities
+
+    st replay sCzJDY
+
+________________________________ Stateful tests ________________________________
+1. Test Case ID: C9BYJK
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"Maximum of 25 API keys per user reached"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "PyMuPDFCompressor"}' http://localhost:3313/api/api-keys
+
+    st replay C9BYJK
+
+2. Test Case ID: 2gmmi3
+
+- ST103 Undocumented status code
+
+    Received: 400
+    Documented: 200, 422, 500
+
+[400] Bad Request:
+
+    `{"detail":"There was an error parsing the body"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\n\x1f<嚙穀x0cI(嚙踝蕭嚙踝蕭嚙篇嚙穀x13' http://localhost:3313/api/files/url
+
+    ??  Request body contains non-printable characters. Actual value: b'\n\x1f<\xef\xbf\xbd\x0cI(\xef\xbf\xbd\xef\xbf\xbd\xef\xbf\xbd\xef\xbf\xbd\xef\xbf\xbdg\xef\xbf\xbd\x13'
+
+    st replay 2gmmi3
+
+3. Test Case ID: jfE6l4
+
+- ST108 Response violates schema
+
+    [{"input":null,"loc":["body","file"],"msg":"Field required","type":"missing"}] is not of type "string"
+
+    Validated against the response schema for status code 422.
+
+    Schema at /properties/detail:
+
+        {
+            "type": "string",
+            "title": "Detail",
+            "description": "Error message",
+            "example": "No converter found for jpg to png"
+        }
+
+    Value:
+
+        [
+            {
+                "type": "missing",
+                "loc": [
+                    "body",
+                    "file"
+                ],
+                "msg": "Field required",
+                "input": null
+            }
+        ]
+
+[422] Unprocessable Content:
+
+    `{"detail":[{"type":"missing","loc":["body","file"],"msg":"Field required","input":null}]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=c637e12e2b1a998d80d1b087531af51c' -d $'--c637e12e2b1a998d80d1b087531af51c--\r\n' http://localhost:3313/api/files
+
+    ??  Request body contains non-printable characters. Actual value: b'--c637e12e2b1a998d80d1b087531af51c--\r\n'
+
+    st replay jfE6l4
+
+4. Test Case ID: laSPq7
+
+- ST105 Undocumented Content-Type
+
+    Received: text/plain; charset=utf-8
+    Documented: application/octet-stream
+
+[200] OK:
+
+    `??f*?`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=334de1a981e8c19c2c26d772d3687485' -d $'--334de1a981e8c19c2c26d772d3687485\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n?\xc2\x9ef*\xc2\x96\r\n--334de1a981e8c19c2c26d772d3687485--\r\n' http://localhost:3313/api/files
+
+    ??  Request body contains non-printable characters. Actual value: b'--334de1a981e8c19c2c26d772d3687485\r\nContent-Disposition: form-data; name="file"; filename="file"\r\n\r\n\xc3\x90\xc2\x9ef*\xc2\x96\r\n--334de1a981e8c19c2c26d772d3687485--\r\n'
+    curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/files/4848b749-de1a-4380-ae79-8f7860b9f65e
+
+    st replay laSPq7
+
+5. Test Case ID: qVxBmp
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 5 additional properties not defined in the schema (``, `罈?鬄姪`, `LPT1` and 2 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[400] Bad Request:
+
+    `{"detail":"No compressor found for txt"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u0003\u00bb\u0016\u008e\ud9b2\udeff": ["\ud913\uddb1\u00e9_\ud8c1\udf55\u00a5\u00fa\u00a2\b\u00dc\u00ca", 3.5129193959622636e+16, [-5.096851699276355e+16]], "\u00b2\udbdc\udf4c\u00bdO\u00b7": [], "": [], "LPT1": {}, "t{\u00e4\udadb\ude16\udb98\udf3a(P\u0086\uda7d\udfe9+": {}, "id": "3c410623-1d26-471d-8085-11cdc376cdc4"}' http://localhost:3313/api/compressions
+
+    st replay qVxBmp
+
+6. Test Case ID: 301p6H
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[400] Bad Request:
+
+    `{"detail":"No compressor found for txt"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"id": "4848b749-de1a-4380-ae79-8f7860b9f65e", "compression_level": null}' http://localhost:3313/api/compression-jobs
+
+    st replay 301p6H
+
+=================================== WARNINGS ===================================
+
+Authentication failed: 1 operation returned only 401/403 responses
+
+403 Forbidden (1 operation):
+  - POST /api/guest/session
+
+? Ensure valid authentication credentials are set via `--auth` or `-H`
+
+Missing test data: 17 operations repeatedly returned 404 Not Found, preventing tests from reaching your API's core logic
+
+No links point to these operations - POST /api/compression-jobs appears to supply the data they need (2 operations):
+  - DELETE /api/compression-jobs/{job_id}
+  - GET /api/compression-jobs/{job_id}
+
+? Add a link from POST /api/compression-jobs, or supply the identifiers it returns in your config file
+
+No links point to these operations - POST /api/conversions appears to supply the data they need (2 operations):
+  - DELETE /api/compressions/{compression_id}
+  - DELETE /api/conversions/{conversion_id}
+
+? Add a link from POST /api/conversions, or supply the identifiers it returns in your config file
+
+No links point to these operations - POST /api/files appears to supply the data they need (2 operations):
+  - DELETE /api/files/{file_id}
+  - HEAD /api/files/{file_id}
+
+? Add a link from POST /api/files, or supply the identifiers it returns in your config file
+
+No links point to these operations - POST /api/jobs appears to supply the data they need (6 operations):
+  - DELETE /api/jobs/{job_id}
+  - GET /api/jobs/{job_id}
+  - POST /api/compression-jobs/{job_id}/cancel
+  - POST /api/compression-jobs/{job_id}/retry
+  - POST /api/jobs/{job_id}/cancel
+  - POST /api/jobs/{job_id}/retry
+
+? Add a link from POST /api/jobs, or supply the identifiers it returns in your config file
+
+No links point to these operations - nothing in the schema appears to supply the data they need (5 operations):
+  - POST /api/compression-jobs
+  - POST /api/compressions
+  - POST /api/conversions
+  - POST /api/files/upload/complete
+  - POST /api/jobs
+
+? Schemathesis found no operation that creates this data - create it outside the test run and supply the identifiers in your config file
+
+=================================== SUMMARY ====================================
+
+API Operations:
+  Selected: 71/71
+  Tested: 71
+
+Test Phases:
+  ??Examples
+  ??Coverage
+  ??Fuzzing
+  ??Stateful
+
+Failures:
+  ??ST401 API accepts requests without authentication: 6
+  ??ST101 Server error: 3
+  ??ST108 Response violates schema: 3
+  ??ST205 Allow header mismatch: 16
+  ??ST202 Schema-valid request rejected: 14
+  ??ST201 Schema-violating request accepted: 2
+  ??ST105 Undocumented Content-Type: 1
+  ??ST103 Undocumented status code: 15
+  ??ST204 Wrong response to undeclared method: 15
+
+For more information, run `st explain <code>` for ST101, ST103, ST105, ST108, ST201, ST202, ST204, ST205, ST401.
+
+Warnings:
+  ?? Authentication failed: 1 operation returned only 401/403 responses
+  ?? Missing test data: 17 operations repeatedly returned 404 responses
+
+Test cases:
+  2971 generated, 71 found 75 unique failures
+
+Seed: 328194791436274098920414536879307093456
+
+====================== 75 failures, 2 warnings in 525.18s ======================
+

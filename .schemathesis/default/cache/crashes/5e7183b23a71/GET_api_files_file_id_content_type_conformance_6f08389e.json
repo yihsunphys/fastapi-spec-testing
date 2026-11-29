@@ -1,0 +1,161 @@
+{
+  "operation": "GET /api/files/{file_id}",
+  "method": "GET",
+  "path_template": "/api/files/{file_id}",
+  "fingerprint": "6f08389e",
+  "case_id": "laSPq7",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=334de1a981e8c19c2c26d772d3687485' -d $'--334de1a981e8c19c2c26d772d3687485\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file\"\\r\\n\\r\\n\u00d0\\xc2\\x9ef*\\xc2\\x96\\r\\n--334de1a981e8c19c2c26d772d3687485--\\r\\n' http://localhost:3313/api/files\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'--334de1a981e8c19c2c26d772d3687485\\r\\nContent-Disposition: form-data; name=\"file\"; filename=\"file\"\\r\\n\\r\\n\\xc3\\x90\\xc2\\x9ef*\\xc2\\x96\\r\\n--334de1a981e8c19c2c26d772d3687485--\\r\\n'\ncurl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/files/4848b749-de1a-4380-ae79-8f7860b9f65e",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files",
+      "url_template": "http://localhost:3313/api/files",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "EFy3PG",
+        "Content-Length": "148",
+        "Content-Type": "multipart/form-data; boundary=3f508b6a2e5690702e068ad0c7ce65c8"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:07:58 GMT",
+          "server": "uvicorn",
+          "content-length": "553",
+          "content-type": "application/json"
+        },
+        "body": "{\"message\":\"File uploaded successfully\",\"metadata\":{\"id\":\"4848b749-de1a-4380-ae79-8f7860b9f65e\",\"storage_path\":\"data/uploads/4848b749-de1a-4380-ae79-8f7860b9f65e\",\"original_filename\":\"file\",\"media_type\":\"txt\",\"extension\":\"\",\"size_bytes\":8,\"sha256_checksum\":\"2c3d1d042697d9cfff4b6fad7b308129e424d5d67a9466e65a77ee3626389b81\",\"user_id\":\"05f5df28-2f3f-4c0b-945a-61860893de9b\",\"compatible_formats\":{\"opml\":[],\"rst\":[],\"md\":[],\"docx\":[],\"adoc\":[],\"ipynb\":[],\"pptx\":[],\"html\":[],\"muse\":[],\"rtf\":[],\"textile\":[],\"tex\":[],\"epub\":[],\"pdf\":[],\"org\":[],\"odt\":[]}}}"
+      },
+      "link": null,
+      "checks": [],
+      "meta": {
+        "generation": {
+          "time": 0.001755499979481101,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "file": "\u00d0\u009ef*\u0096"
+        }
+      },
+      "media_type": "multipart/form-data",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files"
+    },
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/files/4848b749-de1a-4380-ae79-8f7860b9f65e",
+      "url_template": "http://localhost:3313/api/files/{file_id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "laSPq7"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:07:58 GMT",
+          "server": "uvicorn",
+          "content-type": "text/plain; charset=utf-8",
+          "accept-ranges": "bytes",
+          "content-disposition": "attachment; filename=\"file\"",
+          "content-length": "8",
+          "last-modified": "Sun, 29 Nov 2026 06:07:59 GMT",
+          "etag": "\"f081273e304d96e7acc7502ebde12df4\""
+        },
+        "body": "\u00d0\u009ef*\u0096"
+      },
+      "link": {
+        "operationId": "POST /api/files -> [200] GetFileMetadataWithFormats -> GET /api/files/{file_id}",
+        "parameters": {
+          "path.file_id": "$response.body#/metadata/id"
+        }
+      },
+      "checks": [
+        {
+          "name": "content_type_conformance",
+          "status": "failure",
+          "message": "Undocumented Content-Type\n\nReceived: text/plain; charset=utf-8\nDocumented: application/octet-stream"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0015085000777617097,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/{file_id}",
+      "path_parameters": {
+        "file_id": "4848b749-de1a-4380-ae79-8f7860b9f65e"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": 0,
+      "auth_identity": null,
+      "operation": "GET /api/files/{file_id}"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,104 @@
+{
+  "operation": "POST /api/users/token",
+  "method": "POST",
+  "path_template": "/api/users/token",
+  "fingerprint": "ea685904",
+  "case_id": "nVYx8h",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/x-www-form-urlencoded' -d 'grant_type=null&username=0&password=0&scope=&client_id=null&client_secret=' http://localhost:3313/api/users/token",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users/token",
+      "url_template": "http://localhost:3313/api/users/token",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "nVYx8h",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Content-Length": "74"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:29 GMT",
+          "server": "uvicorn",
+          "content-length": "170",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":[{\"type\":\"string_pattern_mismatch\",\"loc\":[\"body\",\"grant_type\"],\"msg\":\"String should match pattern '^password$'\",\"input\":\"null\",\"ctx\":{\"pattern\":\"^password$\"}}]}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0014260000316426158,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Object with valid 'grant_type' value: Valid null value",
+            "location": null,
+            "parameter": "application/x-www-form-urlencoded",
+            "parameter_location": "BODY",
+            "scenario": "valid_object"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "body",
+            "client_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/users/token",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "grant_type": null,
+          "username": "0",
+          "password": "[Filtered]",
+          "scope": "",
+          "client_id": null,
+          "client_secret": "[Filtered]"
+        }
+      },
+      "media_type": "application/x-www-form-urlencoded",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/users/token"
+    }
+  ],
+  "aliases": [
+    "wAaK9V"
+  ]
+}

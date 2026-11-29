@@ -1,0 +1,83 @@
+{
+  "operation": "POST /api/files/upload/complete",
+  "method": "POST",
+  "path_template": "/api/files/upload/complete",
+  "fingerprint": "1888a85d",
+  "case_id": "3p347O",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' http://localhost:3313/api/files/upload/complete",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/upload/complete",
+      "url_template": "http://localhost:3313/api/files/upload/complete",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "3p347O",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:23 GMT",
+          "server": "uvicorn",
+          "content-length": "82",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n[{\"input\":null,\"loc\":[\"body\"],\"msg\":\"Field required\",\"type\":\"missing\"}] is not of type \"string\"\n\nValidated against the response schema for status code 422.\n\nSchema at /properties/detail:\n\n    {\n        \"type\": \"string\",\n        \"title\": \"Detail\",\n        \"description\": \"Error message\",\n        \"example\": \"No converter found for jpg to png\"\n    }\n\nValue:\n\n    [\n        {\n            \"type\": \"missing\",\n            \"loc\": [\n                \"body\"\n            ],\n            \"msg\": \"Field required\",\n            \"input\": null\n        }\n    ]"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.700028173625469e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Missing request body",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "scenario": "missing_parameter"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/upload/complete",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/upload/complete"
+    }
+  ],
+  "aliases": []
+}

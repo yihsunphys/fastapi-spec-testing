@@ -1,0 +1,99 @@
+{
+  "operation": "POST /api/files",
+  "method": "POST",
+  "path_template": "/api/files",
+  "fingerprint": "9c9531c9",
+  "case_id": "jfE6l4",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: multipart/form-data; boundary=c637e12e2b1a998d80d1b087531af51c' -d $'--c637e12e2b1a998d80d1b087531af51c--\\r\\n' http://localhost:3313/api/files\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'--c637e12e2b1a998d80d1b087531af51c--\\r\\n'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files",
+      "url_template": "http://localhost:3313/api/files",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "jfE6l4",
+        "Content-Type": "multipart/form-data; boundary=62e1b35f3a4a4cd330a777c264438ec0",
+        "Content-Length": "38"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:07:48 GMT",
+          "server": "uvicorn",
+          "content-length": "89",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"file\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n[{\"input\":null,\"loc\":[\"body\",\"file\"],\"msg\":\"Field required\",\"type\":\"missing\"}] is not of type \"string\"\n\nValidated against the response schema for status code 422.\n\nSchema at /properties/detail:\n\n    {\n        \"type\": \"string\",\n        \"title\": \"Detail\",\n        \"description\": \"Error message\",\n        \"example\": \"No converter found for jpg to png\"\n    }\n\nValue:\n\n    [\n        {\n            \"type\": \"missing\",\n            \"loc\": [\n                \"body\",\n                \"file\"\n            ],\n            \"msg\": \"Field required\",\n            \"input\": null\n        }\n    ]"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.008416400058194995,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "violates `required` (was \"\")",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "value",
+                "operator": "value_violator",
+                "keywords": [
+                  "required"
+                ],
+                "parameter": null,
+                "original_value": "",
+                "new_value": {}
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {}
+      },
+      "media_type": "multipart/form-data",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,91 @@
+{
+  "operation": "GET /api/jobs/{job_id}",
+  "method": "GET",
+  "path_template": "/api/jobs/{job_id}",
+  "fingerprint": "b610bc93",
+  "case_id": "LU5yYm",
+  "code_sample": "curl -X GET http://localhost:3313/api/jobs/0",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/jobs/0",
+      "url_template": "http://localhost:3313/api/jobs/{job_id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "LU5yYm"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:38 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 9.520002640783787e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "job_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "job_id": "0"
+          }
+        }
+      },
+      "path": "/api/jobs/{job_id}",
+      "path_parameters": {
+        "job_id": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/jobs/{job_id}"
+    }
+  ],
+  "aliases": []
+}

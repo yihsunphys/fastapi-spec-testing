@@ -1,0 +1,87 @@
+{
+  "operation": "POST /api/users",
+  "method": "POST",
+  "path_template": "/api/users",
+  "fingerprint": "ccc2f676",
+  "case_id": "nDlq62",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"username\": \"alice\", \"email\": \"alice@example.com\", \"full_name\": \"Alice Example\", \"password\": \"[Filtered]\", \"role\": \"member\", \"disabled\": false}' http://localhost:3313/api/users",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/users",
+      "url_template": "http://localhost:3313/api/users",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "nDlq62",
+        "Content-Type": "application/json",
+        "Content-Length": "162"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "content-length": "66",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Authentication is required to create additional users\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 201, 400, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00011140003334730864,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "username": "alice",
+          "email": "alice@example.com",
+          "full_name": "Alice Example",
+          "password": "[Filtered]",
+          "role": "member",
+          "disabled": false
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/users"
+    }
+  ],
+  "aliases": []
+}

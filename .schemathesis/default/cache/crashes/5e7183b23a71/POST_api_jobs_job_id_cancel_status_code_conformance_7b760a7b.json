@@ -1,0 +1,92 @@
+{
+  "operation": "POST /api/jobs/{job_id}/cancel",
+  "method": "POST",
+  "path_template": "/api/jobs/{job_id}/cancel",
+  "fingerprint": "7b760a7b",
+  "case_id": "K5n5Vv",
+  "code_sample": "curl -X POST http://localhost:3313/api/jobs/0/cancel",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/jobs/0/cancel",
+      "url_template": "http://localhost:3313/api/jobs/{job_id}/cancel",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "K5n5Vv",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:36 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 404, 409, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 7.910002022981644e-05,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "job_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "job_id": "0"
+          }
+        }
+      },
+      "path": "/api/jobs/{job_id}/cancel",
+      "path_parameters": {
+        "job_id": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/jobs/{job_id}/cancel"
+    }
+  ],
+  "aliases": []
+}

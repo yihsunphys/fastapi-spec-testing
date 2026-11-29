@@ -1,0 +1,110 @@
+{
+  "operation": "POST /api/compressions",
+  "method": "POST",
+  "path_template": "/api/compressions",
+  "fingerprint": "9df4ce78",
+  "case_id": "qVxBmp",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\\u0003\\u00bb\\u0016\\u008e\\ud9b2\\udeff\": [\"\\ud913\\uddb1\\u00e9_\\ud8c1\\udf55\\u00a5\\u00fa\\u00a2\\b\\u00dc\\u00ca\", 3.5129193959622636e+16, [-5.096851699276355e+16]], \"\\u00b2\\udbdc\\udf4c\\u00bdO\\u00b7\": [], \"\": [], \"LPT1\": {}, \"t{\\u00e4\\udadb\\ude16\\udb98\\udf3a(P\\u0086\\uda7d\\udfe9+\": {}, \"id\": \"3c410623-1d26-471d-8085-11cdc376cdc4\"}' http://localhost:3313/api/compressions",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/compressions",
+      "url_template": "http://localhost:3313/api/compressions",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "qVxBmp",
+        "Content-Type": "application/json",
+        "Content-Length": "325"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:08:09 GMT",
+          "server": "uvicorn",
+          "content-length": "40",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"No compressor found for txt\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 5 additional properties not defined in the schema (``, `\u0003\u00bb\u0016\u008e\ud9b2\udeff`, `LPT1` and 2 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.005593899986706674,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "id"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "id",
+            "value": "3c410623-1d26-471d-8085-11cdc376cdc4",
+            "source_operation": "POST /api/files"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/compressions",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "\u0003\u00bb\u0016\u008e\ud9b2\udeff": [
+            "\ud913\uddb1\u00e9_\ud8c1\udf55\u00a5\u00fa\u00a2\b\u00dc\u00ca",
+            3.5129193959622636e+16,
+            [
+              -5.096851699276355e+16
+            ]
+          ],
+          "\u00b2\udbdc\udf4c\u00bdO\u00b7": [],
+          "": [],
+          "LPT1": {},
+          "t{\u00e4\udadb\ude16\udb98\udf3a(P\u0086\uda7d\udfe9+": {},
+          "id": "3c410623-1d26-471d-8085-11cdc376cdc4"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/compressions"
+    }
+  ],
+  "aliases": []
+}

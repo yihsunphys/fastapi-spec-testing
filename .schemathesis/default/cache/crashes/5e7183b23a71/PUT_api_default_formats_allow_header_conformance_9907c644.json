@@ -1,0 +1,89 @@
+{
+  "operation": "PUT /api/default-formats",
+  "method": "OPTIONS",
+  "path_template": "/api/default-formats",
+  "fingerprint": "9907c644",
+  "case_id": "4zzHGn",
+  "code_sample": "curl -X OPTIONS -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"input_format\": \"png\", \"output_format\": \"jpeg\"}' http://localhost:3313/api/default-formats",
+  "sequence": [
+    {
+      "method": "OPTIONS",
+      "url": "http://localhost:3313/api/default-formats",
+      "url_template": "http://localhost:3313/api/default-formats",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "4zzHGn",
+        "Content-Type": "application/json",
+        "Content-Length": "48"
+      },
+      "response": {
+        "status_code": 405,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:30 GMT",
+          "server": "uvicorn",
+          "allow": "GET",
+          "content-length": "31",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "allow_header_conformance",
+          "status": "failure",
+          "message": "Allow header mismatch\n\n`Allow: GET` does not match the schema. Missing documented methods: PUT\n\nList exactly the methods this resource supports in `Allow`"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 3.500026650726795e-06,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Unspecified HTTP method: OPTIONS",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "unspecified_http_method"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/default-formats",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "input_format": "png",
+          "output_format": "jpeg"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /api/default-formats"
+    }
+  ],
+  "aliases": []
+}

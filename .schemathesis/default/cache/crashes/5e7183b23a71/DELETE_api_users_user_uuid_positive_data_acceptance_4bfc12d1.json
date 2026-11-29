@@ -1,0 +1,101 @@
+{
+  "operation": "DELETE /api/users/{user_uuid}",
+  "method": "DELETE",
+  "path_template": "/api/users/{user_uuid}",
+  "fingerprint": "4bfc12d1",
+  "case_id": "84VPHe",
+  "code_sample": "curl -X DELETE -H 'Authorization: [Filtered]' http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b",
+      "url_template": "http://localhost:3313/api/users/{user_uuid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "84VPHe",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:57 GMT",
+          "server": "uvicorn",
+          "content-length": "43",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Cannot delete your own account\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00028879998717457056,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "user_uuid",
+            "resource_name": "UserResponse",
+            "resource_field": "uuid",
+            "source_operation": "GET /api/users",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "user_uuid": "05f5df28-2f3f-4c0b-945a-61860893de9b"
+          }
+        }
+      },
+      "path": "/api/users/{user_uuid}",
+      "path_parameters": {
+        "user_uuid": "05f5df28-2f3f-4c0b-945a-61860893de9b"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /api/users/{user_uuid}"
+    }
+  ],
+  "aliases": []
+}

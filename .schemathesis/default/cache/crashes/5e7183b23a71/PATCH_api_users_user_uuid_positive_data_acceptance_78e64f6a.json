@@ -1,0 +1,174 @@
+{
+  "operation": "PATCH /api/users/{user_uuid}",
+  "method": "PATCH",
+  "path_template": "/api/users/{user_uuid}",
+  "fingerprint": "78e64f6a",
+  "case_id": "Y5QewW",
+  "code_sample": "curl -X PATCH -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"\": [null, [true], {\"\\u0017\\u0001\\u0084\\ud9df\\udc88\": null}], \"\\u00cd@\": [null, 826, false], \"\\f`\": [false, [null, false, -137092125]], \"\\u00e6\\uda51\\ude82\\u0013\": [], \"disabled\": false, \"full_name\": \"\\udbb5\\udc9f\", \"password\": \"[Filtered]\", \"username\": \"\\u0086\\u00e5\\\"\", \"role\": \"member\"}' http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b",
+  "sequence": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:3313/api/users/05f5df28-2f3f-4c0b-945a-61860893de9b",
+      "url_template": "http://localhost:3313/api/users/{user_uuid}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "Y5QewW",
+        "Content-Type": "application/json",
+        "Content-Length": "282"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:06:36 GMT",
+          "server": "uvicorn",
+          "content-length": "49",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Cannot demote your own admin account\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx\nHint: The request body contains 4 additional properties not defined in the schema (``, `\f``, `\u00cd@` and 1 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields."
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0052637000335380435,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive",
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [
+          {
+            "location": "path",
+            "parameter_name": "user_uuid",
+            "resource_name": "UserResponse",
+            "resource_field": "uuid",
+            "source_operation": "GET /api/users",
+            "source_status": 200,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          },
+          {
+            "location": "body",
+            "parameter_name": "username",
+            "resource_name": "UserResponse",
+            "resource_field": "username",
+            "source_operation": "POST /api/users",
+            "source_status": 201,
+            "source_identity": null,
+            "source_input": false,
+            "source_query": null
+          }
+        ],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "user_uuid"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "useruuid",
+            "value": "762ef028-8e84-45af-ac68-100d355d62da",
+            "source_operation": "GET /api/stats"
+          },
+          {
+            "path": [
+              "username"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "username",
+            "value": "O\u00b5\u00c7\u00dc\uda09\udf67",
+            "source_operation": "PATCH /api/users/me"
+          },
+          {
+            "path": [
+              "full_name"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "fullname",
+            "value": "\udbb5\udc9f",
+            "source_operation": "PATCH /api/users/me"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/users/{user_uuid}",
+      "path_parameters": {
+        "user_uuid": "05f5df28-2f3f-4c0b-945a-61860893de9b"
+      },
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "": [
+            null,
+            [
+              true
+            ],
+            {
+              "\u0017\u0001\u0084\ud9df\udc88": null
+            }
+          ],
+          "\u00cd@": [
+            null,
+            826,
+            false
+          ],
+          "\f`": [
+            false,
+            [
+              null,
+              false,
+              -137092125
+            ]
+          ],
+          "\u00e6\uda51\ude82\u0013": [],
+          "disabled": false,
+          "full_name": "\udbb5\udc9f",
+          "password": "[Filtered]",
+          "username": "\u0086\u00e5\"",
+          "role": "member"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PATCH /api/users/{user_uuid}"
+    }
+  ],
+  "aliases": []
+}

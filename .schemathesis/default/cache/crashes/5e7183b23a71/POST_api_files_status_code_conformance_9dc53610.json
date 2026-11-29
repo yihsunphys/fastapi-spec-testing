@@ -1,0 +1,96 @@
+{
+  "operation": "POST /api/files",
+  "method": "POST",
+  "path_template": "/api/files",
+  "fingerprint": "9dc53610",
+  "case_id": "h0BwG2",
+  "code_sample": "curl -X POST -H 'Content-Type: multipart/form-data; boundary=4bea7452f2ee0b8418ae8c1020a88206' -d $'--4bea7452f2ee0b8418ae8c1020a88206\\r\\n--4bea7452f2ee0b8418ae8c1020a88206--\\r\\n' http://localhost:3313/api/files\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'--4bea7452f2ee0b8418ae8c1020a88206\\r\\n--4bea7452f2ee0b8418ae8c1020a88206--\\r\\n'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files",
+      "url_template": "http://localhost:3313/api/files",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "h0BwG2",
+        "Content-Type": "multipart/form-data; boundary=4be9202ecd0f0972e23e8dec5a77975a",
+        "Content-Length": "74"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:41 GMT",
+          "server": "uvicorn",
+          "content-length": "36",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Invalid multipart data.\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 400\nDocumented: 200, 422, 500"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001492000068537891,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "violates `type` (was object, became string)",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "change_type",
+                "keywords": [
+                  "type"
+                ],
+                "parameter": null,
+                "original_value": "object",
+                "new_value": "string"
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": ""
+      },
+      "media_type": "multipart/form-data",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files"
+    }
+  ],
+  "aliases": []
+}

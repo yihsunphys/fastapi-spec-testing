@@ -1,0 +1,85 @@
+{
+  "operation": "POST /api/files/upload/init",
+  "method": "POST",
+  "path_template": "/api/files/upload/init",
+  "fingerprint": "09a8f02e",
+  "case_id": "va7WlD",
+  "code_sample": "curl -X POST -H 'Content-Type: application/json' -d '{\"filename\": \"large_video.mp4\", \"total_size\": 104857600, \"total_chunks\": 3}' http://localhost:3313/api/files/upload/init",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/upload/init",
+      "url_template": "http://localhost:3313/api/files/upload/init",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "va7WlD",
+        "Content-Type": "application/json",
+        "Content-Length": "75"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 400, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0002169000217691064,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/upload/init",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "filename": "large_video.mp4",
+          "total_size": 104857600,
+          "total_chunks": 3
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/upload/init"
+    }
+  ],
+  "aliases": []
+}

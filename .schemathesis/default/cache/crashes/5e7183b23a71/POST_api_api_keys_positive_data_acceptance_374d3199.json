@@ -1,0 +1,99 @@
+{
+  "operation": "POST /api/api-keys",
+  "method": "POST",
+  "path_template": "/api/api-keys",
+  "fingerprint": "374d3199",
+  "case_id": "C9BYJK",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{\"name\": \"PyMuPDFCompressor\"}' http://localhost:3313/api/api-keys",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/api-keys",
+      "url_template": "http://localhost:3313/api/api-keys",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "C9BYJK",
+        "Content-Type": "application/json",
+        "Content-Length": "29"
+      },
+      "response": {
+        "status_code": 400,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:07:43 GMT",
+          "server": "uvicorn",
+          "content-length": "52",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Maximum of 25 API keys per user reached\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "positive_data_acceptance",
+          "status": "failure",
+          "message": "Schema-valid request rejected\n\nValid data should have been accepted\nExpected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.002183999982662499,
+          "mode": "positive"
+        },
+        "components": {
+          "BODY": "positive"
+        },
+        "phase": {
+          "name": "stateful",
+          "data": {
+            "type": "StatefulPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [
+          {
+            "path": [
+              "name"
+            ],
+            "type_token": "string",
+            "format_token": null,
+            "pattern_hash": null,
+            "normalized_name": "name",
+            "value": "PyMuPDFCompressor",
+            "source_operation": "GET /api/compressors"
+          }
+        ],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/api-keys",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": "PyMuPDFCompressor"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/api-keys"
+    }
+  ],
+  "aliases": []
+}

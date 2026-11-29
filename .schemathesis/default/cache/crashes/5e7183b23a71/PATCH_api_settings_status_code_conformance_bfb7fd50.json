@@ -1,0 +1,88 @@
+{
+  "operation": "PATCH /api/settings",
+  "method": "PATCH",
+  "path_template": "/api/settings",
+  "fingerprint": "bfb7fd50",
+  "case_id": "hN6NqN",
+  "code_sample": "curl -X PATCH -H 'Content-Type: application/json' -d '{\"theme\": \"rubedo\", \"auto_download\": false, \"keep_originals\": true, \"cleanup_enabled\": true, \"cleanup_ttl_minutes\": 60, \"datetime_display_format\": \"DD/MM/YYYY - HH:mm:ss\"}' http://localhost:3313/api/settings",
+  "sequence": [
+    {
+      "method": "PATCH",
+      "url": "http://localhost:3313/api/settings",
+      "url_template": "http://localhost:3313/api/settings",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "hN6NqN",
+        "Content-Type": "application/json",
+        "Content-Length": "171"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:33 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 400, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00013269996270537376,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/settings",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "theme": "rubedo",
+          "auto_download": false,
+          "keep_originals": true,
+          "cleanup_enabled": true,
+          "cleanup_ttl_minutes": 60,
+          "datetime_display_format": "DD/MM/YYYY - HH:mm:ss"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PATCH /api/settings"
+    }
+  ],
+  "aliases": []
+}

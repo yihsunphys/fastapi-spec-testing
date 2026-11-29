@@ -1,0 +1,95 @@
+{
+  "operation": "GET /api/oidc/config",
+  "method": "GET",
+  "path_template": "/api/oidc/config",
+  "fingerprint": "fedfcb5e",
+  "case_id": "SX1mOC",
+  "code_sample": "curl -X GET http://localhost:3313/api/oidc/config",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/oidc/config",
+      "url_template": "http://localhost:3313/api/oidc/config",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "SX1mOC"
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:59 GMT",
+          "server": "uvicorn",
+          "content-length": "88",
+          "content-type": "application/json"
+        },
+        "body": "{\"enabled\":false,\"display_name\":\"SSO\",\"allow_unauthenticated\":false,\"auto_launch\":false}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "negative_data_rejection",
+          "status": "failure",
+          "message": "Schema-violating request accepted\n\nInvalid data should have been rejected\nExpected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx\nInvalid component: parameter `Authorization` in header - violates `required` (was Authorization)"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0017464000266045332,
+          "mode": "negative"
+        },
+        "components": {
+          "HEADER": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "violates `required` (was Authorization)",
+            "location": null,
+            "parameter": "Authorization",
+            "parameter_location": "HEADER",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "header",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "negate_constraints",
+                "keywords": [
+                  "required"
+                ],
+                "parameter": "Authorization",
+                "original_value": [
+                  "Authorization"
+                ],
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/oidc/config",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/oidc/config"
+    }
+  ],
+  "aliases": []
+}

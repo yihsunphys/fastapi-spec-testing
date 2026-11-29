@@ -1,0 +1,100 @@
+{
+  "operation": "PUT /api/settings/themes/{key}",
+  "method": "PUT",
+  "path_template": "/api/settings/themes/{key}",
+  "fingerprint": "87c94b19",
+  "case_id": "HkJz3i",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"name\": \"My Theme\", \"colors\": {\"primary\": \"#ef4444\", \"primary_light\": \"#f87171\", \"primary_dark\": \"#b91c1c\", \"accent\": \"#f59e0b\", \"success\": \"#22c55e\", \"success_light\": \"#4ade80\", \"success_dark\": \"#15803d\", \"surface_dark\": \"#0f172a\", \"surface_light\": \"#1e293b\", \"text\": \"#f8fafc\", \"text_muted\": \"#cbd5e1\"}}' http://localhost:3313/api/settings/themes/0",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3313/api/settings/themes/0",
+      "url_template": "http://localhost:3313/api/settings/themes/{key}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "HkJz3i",
+        "Content-Type": "application/json",
+        "Content-Length": "306"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 400, 403, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.0014661999884992838,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/settings/themes/{key}",
+      "path_parameters": {
+        "key": "[Filtered]"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "name": "My Theme",
+          "colors": {
+            "primary": "#ef4444",
+            "primary_light": "#f87171",
+            "primary_dark": "#b91c1c",
+            "accent": "#f59e0b",
+            "success": "#22c55e",
+            "success_light": "#4ade80",
+            "success_dark": "#15803d",
+            "surface_dark": "#0f172a",
+            "surface_light": "#1e293b",
+            "text": "#f8fafc",
+            "text_muted": "#cbd5e1"
+          }
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /api/settings/themes/{key}"
+    }
+  ],
+  "aliases": []
+}

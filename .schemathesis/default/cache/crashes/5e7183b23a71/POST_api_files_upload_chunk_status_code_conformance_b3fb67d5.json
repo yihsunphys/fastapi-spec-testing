@@ -1,0 +1,94 @@
+{
+  "operation": "POST /api/files/upload/chunk",
+  "method": "POST",
+  "path_template": "/api/files/upload/chunk",
+  "fingerprint": "b3fb67d5",
+  "case_id": "K0ralj",
+  "code_sample": "curl -X POST 'http://localhost:3313/api/files/upload/chunk?upload_id=&chunk_index=0'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/upload/chunk?upload_id=&chunk_index=0",
+      "url_template": "http://localhost:3313/api/files/upload/chunk",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "K0ralj",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:33 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 400, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00015650002751499414,
+          "mode": "positive"
+        },
+        "components": {
+          "QUERY": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "query",
+            "upload_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "QUERY": {
+            "upload_id": "",
+            "chunk_index": 0
+          }
+        }
+      },
+      "path": "/api/files/upload/chunk",
+      "path_parameters": {},
+      "query": {
+        "upload_id": "",
+        "chunk_index": "0"
+      },
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/upload/chunk"
+    }
+  ],
+  "aliases": []
+}

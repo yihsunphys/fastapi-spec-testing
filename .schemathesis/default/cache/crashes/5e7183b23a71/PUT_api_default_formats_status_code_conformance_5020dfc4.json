@@ -1,0 +1,84 @@
+{
+  "operation": "PUT /api/default-formats",
+  "method": "PUT",
+  "path_template": "/api/default-formats",
+  "fingerprint": "5020dfc4",
+  "case_id": "kqKMRR",
+  "code_sample": "curl -X PUT -H 'Content-Type: application/json' -d '{\"input_format\": \"png\", \"output_format\": \"jpeg\"}' http://localhost:3313/api/default-formats",
+  "sequence": [
+    {
+      "method": "PUT",
+      "url": "http://localhost:3313/api/default-formats",
+      "url_template": "http://localhost:3313/api/default-formats",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "kqKMRR",
+        "Content-Type": "application/json",
+        "Content-Length": "48"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:32 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00011559994891285896,
+          "mode": "positive"
+        },
+        "components": {},
+        "phase": {
+          "name": "examples",
+          "data": {
+            "type": "ExamplesPhaseData",
+            "description": "Positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "mutations": []
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/default-formats",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "json",
+        "value": {
+          "input_format": "png",
+          "output_format": "jpeg"
+        }
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "PUT /api/default-formats"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,99 @@
+{
+  "operation": "POST /api/files/url",
+  "method": "POST",
+  "path_template": "/api/files/url",
+  "fingerprint": "1265a746",
+  "case_id": "nUJqfM",
+  "code_sample": "curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\\x00' http://localhost:3313/api/files/url\n\n\u26a0\ufe0f  Request body contains non-printable characters. Actual value: b'\\x00'",
+  "sequence": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3313/api/files/url",
+      "url_template": "http://localhost:3313/api/files/url",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "nUJqfM",
+        "Content-Type": "application/json",
+        "Content-Length": "1"
+      },
+      "response": {
+        "status_code": 422,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:01:37 GMT",
+          "server": "uvicorn",
+          "content-length": "124",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",0],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting value\"}}]}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "response_schema_conformance",
+          "status": "failure",
+          "message": "Response violates schema\n\n[{\"ctx\":{\"error\":\"Expecting value\"},\"input\":{},\"loc\":[\"body\",0],\"msg\":\"JSON decode error\",\"type\":\"json_invalid\"}] is not of type \"string\"\n\nValidated against the response schema for status code 422.\n\nSchema at /properties/detail:\n\n    {\n        \"type\": \"string\",\n        \"title\": \"Detail\",\n        \"description\": \"Error message\",\n        \"example\": \"No converter found for jpg to png\"\n    }\n\nValue:\n\n    [\n        {\n            \"type\": \"json_invalid\",\n            \"loc\": [\n                \"body\",\n                0\n            ],\n            \"msg\": \"JSON decode error\",\n            \"input\": {},\n            \"ctx\": {\n                \"error\": \"Expecting value\"\n            }\n        }\n    ]"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001002199947834015,
+          "mode": "negative"
+        },
+        "components": {
+          "BODY": "negative"
+        },
+        "phase": {
+          "name": "fuzzing",
+          "data": {
+            "type": "FuzzingPhaseData",
+            "description": "Invalid syntax: random bytes",
+            "location": null,
+            "parameter": null,
+            "parameter_location": "BODY",
+            "mutations": [
+              {
+                "path": [],
+                "parameter_location": "body",
+                "schema_pointer": "",
+                "channel": "schema",
+                "operator": "syntax_fuzzing",
+                "keywords": [],
+                "parameter": null,
+                "original_value": null,
+                "new_value": null
+              }
+            ]
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {}
+      },
+      "path": "/api/files/url",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "base64",
+        "value": "AA=="
+      },
+      "media_type": "application/json",
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "POST /api/files/url"
+    }
+  ],
+  "aliases": [
+    "iqzkHr"
+  ]
+}

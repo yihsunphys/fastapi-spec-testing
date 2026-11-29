@@ -1,0 +1,92 @@
+{
+  "operation": "DELETE /api/conversions/{conversion_id}",
+  "method": "DELETE",
+  "path_template": "/api/conversions/{conversion_id}",
+  "fingerprint": "c70f9c76",
+  "case_id": "QkHESJ",
+  "code_sample": "curl -X DELETE http://localhost:3313/api/conversions/0",
+  "sequence": [
+    {
+      "method": "DELETE",
+      "url": "http://localhost:3313/api/conversions/0",
+      "url_template": "http://localhost:3313/api/conversions/{conversion_id}",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "X-Schemathesis-TestCaseId": "QkHESJ",
+        "Content-Length": "0"
+      },
+      "response": {
+        "status_code": 401,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 05:57:38 GMT",
+          "server": "uvicorn",
+          "www-authenticate": "[Filtered]",
+          "content-length": "30",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"Not authenticated\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 401\nDocumented: 200, 404, 422"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.001407400006428361,
+          "mode": "positive"
+        },
+        "components": {
+          "PATH": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [
+          [
+            "path",
+            "conversion_id"
+          ]
+        ],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "PATH": {
+            "conversion_id": "0"
+          }
+        }
+      },
+      "path": "/api/conversions/{conversion_id}",
+      "path_parameters": {
+        "conversion_id": "0"
+      },
+      "query": {},
+      "case_headers": {},
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "DELETE /api/conversions/{conversion_id}"
+    }
+  ],
+  "aliases": []
+}

@@ -1,0 +1,88 @@
+{
+  "operation": "GET /api/oidc/login",
+  "method": "GET",
+  "path_template": "/api/oidc/login",
+  "fingerprint": "f5e132f3",
+  "case_id": "IrZvGJ",
+  "code_sample": "curl -X GET -H 'Authorization: [Filtered]' http://localhost:3313/api/oidc/login",
+  "sequence": [
+    {
+      "method": "GET",
+      "url": "http://localhost:3313/api/oidc/login",
+      "url_template": "http://localhost:3313/api/oidc/login",
+      "headers": {
+        "User-Agent": "schemathesis/4.34.4",
+        "Accept-Encoding": "gzip, deflate, zstd",
+        "Accept": "*/*",
+        "Connection": "keep-alive",
+        "Authorization": "[Filtered]",
+        "X-Schemathesis-TestCaseId": "IrZvGJ"
+      },
+      "response": {
+        "status_code": 404,
+        "headers": {
+          "date": "Sun, 29 Nov 2026 06:00:36 GMT",
+          "server": "uvicorn",
+          "content-length": "35",
+          "content-type": "application/json"
+        },
+        "body": "{\"detail\":\"OIDC is not configured\"}"
+      },
+      "link": null,
+      "checks": [
+        {
+          "name": "status_code_conformance",
+          "status": "failure",
+          "message": "Undocumented status code\n\nReceived: 404\nDocumented: 200"
+        }
+      ],
+      "meta": {
+        "generation": {
+          "time": 0.00011959997937083244,
+          "mode": "positive"
+        },
+        "components": {
+          "HEADER": "positive"
+        },
+        "phase": {
+          "name": "coverage",
+          "data": {
+            "type": "CoveragePhaseData",
+            "description": "Default positive test case",
+            "location": null,
+            "parameter": null,
+            "parameter_location": null,
+            "scenario": "default_positive_test"
+          }
+        },
+        "pool_draws": [],
+        "pool_misses": [],
+        "semantic_draws": [],
+        "dictionary_draws": [],
+        "constants_draws": [],
+        "raw_containers": {
+          "HEADER": {
+            "Authorization": "[Filtered]"
+          }
+        }
+      },
+      "path": "/api/oidc/login",
+      "path_parameters": {},
+      "query": {},
+      "case_headers": {
+        "Authorization": "[Filtered]"
+      },
+      "cookies": {},
+      "case_body": {
+        "encoding": "none"
+      },
+      "media_type": null,
+      "parent_index": null,
+      "auth_identity": null,
+      "operation": "GET /api/oidc/login"
+    }
+  ],
+  "aliases": [
+    "gdBDHI"
+  ]
+}
